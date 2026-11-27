@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WELCOME SOLUTIONS — Your Dream Property. Our Trusted Guidance. | Chennai Real Estate</title>
+  <meta name="description" content="Welcome Solutions is your trusted partner for residential plots, premium land, investment properties, and affordable property opportunities across Chennai and surrounding growth locations." />
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Architectural Serif) & Plus Jakarta Sans (Crisp Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0B241B',
+            emeraldDark: '#071912',
+            emeraldSurface: '#123528',
+            emeraldMuted: '#1A4736',
+            gold: '#C8A25A',
+            goldLight: '#E2C485',
+            goldDim: '#9E7B3A',
+            alabaster: '#F6F3EC',
+            limestone: '#ECE6DA',
+            ink: '#1B2320',
+            sage: '#4C6358',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            luxury: '0 24px 60px -15px rgba(11, 36, 27, 0.16)',
+            goldGlow: '0 10px 35px -8px rgba(200, 162, 90, 0.35)',
+            cardDark: '0 20px 50px -12px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. BASE TYPOGRAPHY, SCROLLBAR & COLOR VARIABLES
+       ========================================================================== */
+    :root {
+      --emerald-deep: #0B241B;
+      --emerald-surface: #123528;
+      --gold: #C8A25A;
+      --gold-light: #E2C485;
+      --alabaster: #F6F3EC;
+      --limestone: #ECE6DA;
+      --ink: #1B2320;
+      --sage: #4C6358;
+    }
+
+    html, body {
+      background-color: var(--alabaster);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: #C8A25A;
+      color: #0B241B;
+    }
+
+    /* Custom Architectural Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ECE6DA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #123528;
+      border-radius: 99px;
+      border: 2px solid #ECE6DA;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8A25A;
+    }
+
+    /* ==========================================================================
+       2. TACTILE BACKGROUND TEXTURES (Travertine Grain, Blueprint Grid, Contours)
+       ========================================================================== */
+    /* Global Paper / Travertine Fine Grain Overlay (uses inline SVG filter below) */
+    .texture-grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.045;
+      mix-blend-mode: multiply;
+    }
+
+    /* Tactile Alabaster Stone Canvas with Subtle Architectural Hairline Grid */
+    .bg-alabaster-textured {
+      background-color: #F6F3EC;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(200, 162, 90, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(18, 53, 40, 0.06) 0%, transparent 48%),
+        linear-gradient(to right, rgba(27, 35, 32, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 35, 32, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Secondary Warm Limestone Canvas with Fine Architectural Dots */
+    .bg-limestone-textured {
+      background-color: #ECE6DA;
+      background-image:
+        radial-gradient(rgba(11, 36, 27, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 80% 10%, rgba(200, 162, 90, 0.14) 0%, transparent 45%);
+      background-size: 28px 28px, 100% 100%;
+    }
+
+    /* Deep Forest Emerald Architectural Blueprint Canvas */
+    .bg-emerald-blueprint {
+      background-color: #0B241B;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(200, 162, 90, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(30, 88, 66, 0.38) 0%, transparent 52%),
+        linear-gradient(to right, rgba(226, 196, 133, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 196, 133, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    /* Subtle Gold Diagonal Architectural Hatch Pattern */
+    .bg-diagonal-brass {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(200, 162, 90, 0.055),
+        rgba(200, 162, 90, 0.055) 1px,
+        transparent 1px,
+        transparent 14px
+      );
+    }
+
+    /* ==========================================================================
+       3. ANIMATIONS: SPLASH, PAGE VEIL, TOPOGRAPHIC DRIFT, REVEALS & SHIMMER
+       ========================================================================== */
+    @keyframes topoDrift {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-18px, -12px, 0) scale(1.03); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes topoDriftReverse {
+      0%   { transform: translate3d(0, 0, 0) scale(1.02); }
+      50%  { transform: translate3d(16px, 14px, 0) scale(1); }
+      100% { transform: translate3d(0, 0, 0) scale(1.02); }
+    }
+
+    .animate-topo {
+      animation: topoDrift 22s ease-in-out infinite;
+    }
+    .animate-topo-slow {
+      animation: topoDriftReverse 28s ease-in-out infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%   { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* Initial Brand Splash Screen (~0.85s) */
+    #brand-splash {
+      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    }
+    #brand-splash.splash-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes drawMonogram {
+      from { stroke-dashoffset: 320; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .monogram-stroke {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 0;
+      animation: drawMonogram 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Page Transition Architectural Veil */
+    #page-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #0B241B;
+      pointer-events: none;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.28s ease;
+    }
+    #page-veil.veil-enter {
+      transform: translateY(0%);
+      opacity: 1;
+      pointer-events: all;
+    }
+    #page-veil.veil-exit {
+      transform: translateY(-100%);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    /* Page View Entrance Blur-to-Sharp Animation */
+    .page-view {
+      display: none;
+    }
+    .page-view.page-active {
+      display: block;
+      animation: pageBlurReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageBlurReveal {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    /* IntersectionObserver Scroll Reveal Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(4px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+    .reveal-delay-1 { transition-delay: 90ms; }
+    .reveal-delay-2 { transition-delay: 180ms; }
+    .reveal-delay-3 { transition-delay: 270ms; }
+    .reveal-delay-4 { transition-delay: 360ms; }
+
+    /* ==========================================================================
+       4. LUXURY CARD HOVER, GOLDEN SHIMMER & EDITORIAL DROP CAP
+       ========================================================================== */
+    .luxury-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease;
+    }
+    .luxury-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(226, 196, 133, 0.18) 50%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200, 162, 90, 0.65);
+      box-shadow: 0 26px 56px -16px rgba(11, 36, 27, 0.18);
+    }
+    .luxury-card:hover::before {
+      transform: translateX(130%);
+    }
+
+    /* Dark Card Variant with Brass Illumination */
+    .luxury-card-dark {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(18, 53, 40, 0.82) 0%, rgba(11, 36, 27, 0.94) 100%);
+      border: 1px solid rgba(200, 162, 90, 0.22);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.42s ease,
+                  box-shadow 0.42s ease;
+    }
+    .luxury-card-dark:hover {
+      transform: translateY(-6px);
+      border-color: rgba(226, 196, 133, 0.72);
+      box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(200, 162, 90, 0.25);
+    }
+
+    /* Editorial Drop Cap */
+    .editorial-dropcap::first-letter {
+      font-family: 'Cormorant Garamond', serif;
+      float: left;
+      font-size: 4.1rem;
+      line-height: 0.78;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: #C8A25A;
+      font-weight: 600;
+    }
+
+    /* Nav Active Underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, #C8A25A, #E2C485);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active-nav::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Range Slider Luxury Styling */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(200, 162, 90, 0.25);
+      outline: none;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E2C485, #C8A25A);
+      border: 2px solid #0B241B;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(200, 162, 90, 0.5);
+      transition: transform 0.2s ease;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].gold-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E2C485, #C8A25A);
+      border: 2px solid #0B241B;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="bg-alabaster text-ink antialiased selection:bg-gold selection:text-emeraldDeep">
+
+  <!-- ========================================================================
+       GLOBAL TACTILE SVG NOISE TEXTURE OVERLAY (Travertine / Luxury Paper)
+       ======================================================================== -->
+  <svg class="texture-grain-overlay w-full h-full" aria-hidden="true">
+    <filter id="travertineNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#travertineNoise)" />
+  </svg>
+
+  <!-- ========================================================================
+       ELEGANT FAST BRAND SPLASH INTRO (~0.85s)
+       ======================================================================== -->
+  <div id="brand-splash" class="fixed inset-0 z-[100] bg-emerald-blueprint flex flex-col items-center justify-center px-6">
+    <div class="relative flex flex-col items-center text-center">
+      <!-- Animated Architectural WS Monogram -->
+      <div class="relative w-24 h-24 rounded-2xl border border-gold/40 bg-emeraldSurface/60 flex items-center justify-center shadow-goldGlow mb-5">
+        <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <rect x="6" y="6" width="68" height="68" rx="10" stroke="#C8A25A" stroke-width="1.2" stroke-opacity="0.5" class="monogram-stroke" />
+          <path d="M16 26 L24 54 L33 34 L42 54 L50 26" stroke="#E2C485" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="monogram-stroke" />
+          <path d="M62 29 C57 25, 49 27, 49 33 C49 41, 63 40, 63 48 C63 54, 55 57, 48 52" stroke="#C8A25A" stroke-width="2.4" stroke-linecap="round" class="monogram-stroke" />
+        </svg>
+      </div>
+      <p class="font-serif text-2xl sm:text-3xl tracking-[0.26em] text-alabaster uppercase">Welcome Solutions</p>
+      <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent my-3"></div>
+      <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-goldLight/90">Your Dream Property &bull; Our Trusted Guidance</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ARCHITECTURAL PAGE TRANSITION VEIL (Triggered on Every Page Switch)
+       ======================================================================== -->
+  <div id="page-veil" class="flex items-center justify-center bg-emerald-blueprint">
+    <div class="text-center px-6">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl border border-gold/45 bg-emeraldSurface/70 mb-3">
+        <span class="font-serif text-2xl font-semibold tracking-wider text-goldLight">WS</span>
+      </div>
+      <p id="veil-page-label" class="font-serif text-3xl sm:text-4xl tracking-[0.18em] text-alabaster uppercase">Welcome Solutions</p>
+      <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PERSISTENT FLOATING GLASSMORPHIC STICKY HEADER
+       ======================================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto rounded-2xl bg-emeraldDeep/88 backdrop-blur-xl border border-gold/25 shadow-cardDark px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none" aria-label="Welcome Solutions Home">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-gold/45 bg-emeraldSurface flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-inner">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="8" stroke="#C8A25A" stroke-width="1.3" stroke-opacity="0.55"/>
+            <path d="M12 20 L19 44 L26 28 L33 44 L40 20" stroke="#E2C485" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M51 23 C47 19, 41 21, 41 26 C41 32, 52 32, 52 38 C52 43, 46 46, 40 42" stroke="#C8A25A" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif text-lg sm:text-xl font-semibold tracking-[0.14em] text-alabaster leading-none">WELCOME SOLUTIONS</span>
+          <span class="block text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-goldLight/85 mt-1">Chennai Real Estate</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden lg:flex items-center gap-7">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link active-nav text-xs uppercase tracking-[0.18em] font-medium text-alabaster hover:text-goldLight transition-colors py-1">Home</button>
+        <button data-nav="properties" onclick="navigateTo('properties')" class="nav-link text-xs uppercase tracking-[0.18em] font-medium text-alabaster/80 hover:text-goldLight transition-colors py-1">Properties</button>
+        <button data-nav="services" onclick="navigateTo('services')" class="nav-link text-xs uppercase tracking-[0.18em] font-medium text-alabaster/80 hover:text-goldLight transition-colors py-1">Services</button>
+        <button data-nav="about" onclick="navigateTo('about')" class="nav-link text-xs uppercase tracking-[0.18em] font-medium text-alabaster/80 hover:text-goldLight transition-colors py-1">About Us</button>
+        <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link text-xs uppercase tracking-[0.18em] font-medium text-alabaster/80 hover:text-goldLight transition-colors py-1">Contact &amp; Visit</button>
+      </div>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+919600032372" class="hidden xl:inline-flex items-center gap-2 text-xs font-medium text-goldLight hover:text-alabaster transition-colors px-3 py-2 rounded-xl border border-gold/25 bg-emeraldSurface/60">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+91 96000 32372</span>
+        </a>
+        <button onclick="navigateTo('contact')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs uppercase tracking-[0.14em] shadow-goldGlow hover:brightness-105 active:scale-95 transition-all">
+          Free Site Visit
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-gold/30 bg-emeraldSurface text-goldLight focus:outline-none" aria-label="Open Navigation Menu">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Slide-Out Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-emeraldDark/80 backdrop-blur-md"></div>
+    <div class="absolute top-20 left-3 right-3 rounded-2xl bg-emerald-blueprint border border-gold/30 shadow-cardDark p-6 flex flex-col gap-3">
+      <button data-nav-mobile="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="text-left px-4 py-3 rounded-xl font-serif text-2xl text-alabaster hover:bg-emeraldSurface/80 transition-colors flex items-center justify-between">
+        <span>Home</span><span class="text-xs font-sans tracking-widest text-gold uppercase">01</span>
+      </button>
+      <button data-nav-mobile="properties" onclick="navigateTo('properties'); toggleMobileMenu(false);" class="text-left px-4 py-3 rounded-xl font-serif text-2xl text-alabaster hover:bg-emeraldSurface/80 transition-colors flex items-center justify-between">
+        <span>Properties</span><span class="text-xs font-sans tracking-widest text-gold uppercase">02</span>
+      </button>
+      <button data-nav-mobile="services" onclick="navigateTo('services'); toggleMobileMenu(false);" class="text-left px-4 py-3 rounded-xl font-serif text-2xl text-alabaster hover:bg-emeraldSurface/80 transition-colors flex items-center justify-between">
+        <span>Services</span><span class="text-xs font-sans tracking-widest text-gold uppercase">03</span>
+      </button>
+      <button data-nav-mobile="about" onclick="navigateTo('about'); toggleMobileMenu(false);" class="text-left px-4 py-3 rounded-xl font-serif text-2xl text-alabaster hover:bg-emeraldSurface/80 transition-colors flex items-center justify-between">
+        <span>About Us</span><span class="text-xs font-sans tracking-widest text-gold uppercase">04</span>
+      </button>
+      <button data-nav-mobile="contact" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="text-left px-4 py-3 rounded-xl font-serif text-2xl text-alabaster hover:bg-emeraldSurface/80 transition-colors flex items-center justify-between">
+        <span>Contact &amp; Site Visit</span><span class="text-xs font-sans tracking-widest text-gold uppercase">05</span>
+      </button>
+      <div class="border-t border-gold/20 pt-4 mt-2 grid grid-cols-2 gap-3">
+        <a href="tel:+919600032372" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-gold/35 text-goldLight text-xs font-semibold uppercase tracking-wider">Call Now</a>
+        <a href="https://wa.me/919600032372?text=Hello%20Welcome%20Solutions%2C%20I%20am%20interested%20in%20residential%20plots%20and%20property%20opportunities%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep text-xs font-semibold uppercase tracking-wider">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN MULTI-PAGE SPA CONTAINER
+       ======================================================================== -->
+  <main id="app-root" class="min-h-screen">
+
+    <!-- ======================================================================
+         PAGE 1: HOME PAGE
+         ====================================================================== -->
+    <section id="page-home" class="page-view page-active">
+
+      <!-- 1A. ARCHITECTURAL SPLIT HERO (Dark Emerald + Animated Topographic Contours) -->
+      <div class="relative overflow-hidden bg-emerald-blueprint pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+        <!-- Animated Topographic Land Contour Lines SVG Background -->
+        <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none animate-topo" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C8A25A" stroke-width="0.9" stroke-opacity="0.48">
+            <path d="M-80 180 C220 90, 420 280, 740 160 C1020 55, 1220 240, 1520 130"/>
+            <path d="M-80 245 C240 155, 450 355, 760 225 C1050 105, 1240 305, 1520 195"/>
+            <path d="M-80 315 C260 220, 480 425, 790 295 C1080 165, 1270 365, 1520 265"/>
+            <path d="M-80 410 C280 310, 510 515, 830 380 C1120 250, 1290 450, 1520 355"/>
+            <path d="M-80 510 C270 430, 540 620, 860 475 C1150 345, 1320 540, 1520 450"/>
+            <path d="M-80 620 C300 540, 560 725, 900 580 C1180 455, 1340 650, 1520 560"/>
+            <path d="M-80 740 C320 660, 600 840, 940 690 C1220 565, 1380 760, 1520 675"/>
+          </g>
+          <!-- Subtle Plot Survey Coordinates -->
+          <g stroke="#E2C485" stroke-width="0.7" stroke-opacity="0.28" stroke-dasharray="6 8">
+            <line x1="220" y1="0" x2="220" y2="900"/>
+            <line x1="720" y1="0" x2="720" y2="900"/>
+            <line x1="1180" y1="0" x2="1180" y2="900"/>
+            <circle cx="1180" cy="260" r="140"/>
+            <circle cx="1180" cy="260" r="220"/>
+          </g>
+        </svg>
+
+        <!-- Radial Champagne Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-emeraldMuted/40 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <!-- Left Editorial Column -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/40 bg-emeraldSurface/70 backdrop-blur-md mb-6 reveal">
+                <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse"></span>
+                <span class="text-[11px] uppercase tracking-[0.24em] text-goldLight font-medium">Chennai's Trusted Land &amp; Plot Advisors</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-medium text-alabaster leading-[1.06] tracking-tight reveal reveal-delay-1">
+                Your Dream Property.<br />
+                <span class="italic text-goldLight">Our Trusted Guidance.</span>
+              </h1>
+
+              <p class="mt-6 text-base sm:text-lg text-alabaster/80 leading-relaxed max-w-2xl font-light reveal reveal-delay-2">
+                Welcome Solutions is your trusted partner in finding the perfect property and securing your future through smart real estate investments. We specialize in residential plots, premium land, investment properties, and affordable property opportunities across Chennai and surrounding growth locations.
+              </p>
+
+              <!-- Primary Hero CTAs -->
+              <div class="mt-8 flex flex-wrap items-center gap-4 reveal reveal-delay-3">
+                <button onclick="navigateTo('properties')" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] shadow-goldGlow hover:brightness-105 active:scale-[0.98] transition-all flex items-center gap-2.5">
+                  <span>Explore Chennai Plots</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </button>
+                <button onclick="navigateTo('contact')" class="px-7 py-3.5 rounded-xl border border-gold/45 bg-emeraldSurface/60 backdrop-blur-md text-alabaster hover:border-goldLight hover:text-goldLight font-medium text-xs sm:text-sm uppercase tracking-[0.15em] transition-all">
+                  Book a Free Site Visit
+                </button>
+              </div>
+
+              <!-- Animated Trust Metrics Strip -->
+              <div class="mt-11 pt-8 border-t border-gold/20 grid grid-cols-2 sm:grid-cols-4 gap-6 reveal reveal-delay-4">
+                <div>
+                  <p class="font-serif text-3xl sm:text-4xl text-goldLight font-semibold"><span class="counter" data-target="100" data-suffix="%">100%</span></p>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-alabaster/65 mt-1">Transparent Process</p>
+                </div>
+                <div>
+                  <p class="font-serif text-3xl sm:text-4xl text-goldLight font-semibold"><span class="counter" data-target="7" data-suffix="+">7+</span></p>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-alabaster/65 mt-1">Core Property Services</p>
+                </div>
+                <div>
+                  <p class="font-serif text-3xl sm:text-4xl text-goldLight font-semibold">Free</p>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-alabaster/65 mt-1">Guided Site Visits</p>
+                </div>
+                <div>
+                  <p class="font-serif text-3xl sm:text-4xl text-goldLight font-semibold">Bank</p>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-alabaster/65 mt-1">Loan Assistance</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Architectural Masterplan Art & Floating Glassmorphic Site Visit Card -->
+            <div class="lg:col-span-5 relative reveal reveal-delay-2">
+              <div class="relative rounded-3xl border border-gold/35 bg-emeraldSurface/65 backdrop-blur-xl p-5 sm:p-6 shadow-cardDark overflow-hidden">
+                <!-- Architectural Corner Brass Brackets -->
+                <span class="absolute top-3 left-3 w-4 h-4 border-t border-l border-gold/70 rounded-tl"></span>
+                <span class="absolute top-3 right-3 w-4 h-4 border-t border-r border-gold/70 rounded-tr"></span>
+                <span class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-gold/70 rounded-bl"></span>
+                <span class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-gold/70 rounded-br"></span>
+
+                <!-- Bespoke Architectural Isometric Residential Masterplan SVG -->
+                <div class="relative rounded-2xl overflow-hidden bg-emeraldDark border border-gold/25">
+                  <svg class="w-full h-auto block" viewBox="0 0 520 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural Chennai Residential Plot Masterplan">
+                    <defs>
+                      <linearGradient id="skyGrad" x1="0" y1="0" x2="520" y2="390" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0E2D22"/>
+                        <stop offset="55%" stop-color="#0A221A"/>
+                        <stop offset="100%" stop-color="#061610"/>
+                      </linearGradient>
+                      <linearGradient id="goldPlate" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#E2C485"/>
+                        <stop offset="100%" stop-color="#9E7B3A"/>
+                      </linearGradient>
+                      <linearGradient id="plotHighlight" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#C8A25A" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="#C8A25A" stop-opacity="0.06"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="520" height="390" fill="url(#skyGrad)"/>
+
+                    <!-- Blueprint Survey Grid -->
+                    <g stroke="#C8A25A" stroke-opacity="0.12" stroke-width="0.8">
+                      <line x1="0" y1="65" x2="520" y2="65"/><line x1="0" y1="130" x2="520" y2="130"/>
+                      <line x1="0" y1="195" x2="520" y2="195"/><line x1="0" y1="260" x2="520" y2="260"/>
+                      <line x1="0" y1="325" x2="520" y2="325"/>
+                      <line x1="86" y1="0" x2="86" y2="390"/><line x1="172" y1="0" x2="172" y2="390"/>
+                      <line x1="258" y1="0" x2="258" y2="390"/><line x1="344" y1="0" x2="344" y2="390"/>
+                      <line x1="430" y1="0" x2="430" y2="390"/>
+                    </g>
+
+                    <!-- Isometric Land Parcel Masterplan -->
+                    <g transform="translate(260, 215)">
+                      <!-- Base Master Estate Platform -->
+                      <polygon points="0,-128 205,-22 0,94 -205,-22" fill="#103226" stroke="#C8A25A" stroke-width="1.4" stroke-opacity="0.65"/>
+                      <!-- Main Avenue Road -->
+                      <polygon points="-98,-78 106,30 78,46 -126,-62" fill="#071912" stroke="#E2C485" stroke-width="0.8" stroke-opacity="0.45"/>
+                      <line x1="-112" y1="-70" x2="92" y2="38" stroke="#E2C485" stroke-width="1" stroke-dasharray="6 6" stroke-opacity="0.7"/>
+
+                      <!-- Cross Street -->
+                      <polygon points="-85,32 95,-64 118,-51 -62,45" fill="#071912" stroke="#E2C485" stroke-width="0.8" stroke-opacity="0.4"/>
+
+                      <!-- Residential Plot Parcels (Left Sector) -->
+                      <polygon points="-182,-22 -128,-50 -86,-28 -140,0" fill="url(#plotHighlight)" stroke="#E2C485" stroke-width="1.2"/>
+                      <polygon points="-134,4 -80,-24 -38,-2 -92,26" fill="#174635" stroke="#C8A25A" stroke-width="1"/>
+                      <!-- Prime Corner Plot Highlighted -->
+                      <polygon points="-28,-66 28,-96 74,-72 18,-42" fill="url(#plotHighlight)" stroke="#E2C485" stroke-width="1.8"/>
+                      <!-- Modern Architectural Villa Elevation Outline on Prime Plot -->
+                      <g transform="translate(22, -74)">
+                        <polygon points="0,-24 32,-8 0,8 -32,-8" fill="#E2C485" fill-opacity="0.22" stroke="#E2C485" stroke-width="1.2"/>
+                        <polygon points="-32,-8 0,8 0,24 -32,8" fill="#123528" stroke="#C8A25A" stroke-width="1"/>
+                        <polygon points="32,-8 0,8 0,24 32,8" fill="#0B241B" stroke="#C8A25A" stroke-width="1"/>
+                        <polygon points="-14,-34 14,-20 -4,-10 -32,-24" fill="url(#goldPlate)" fill-opacity="0.85"/>
+                      </g>
+
+                      <!-- Right Sector Plots -->
+                      <polygon points="34,-34 88,-62 134,-38 80,-10" fill="#174635" stroke="#C8A25A" stroke-width="1"/>
+                      <polygon points="88,-6 142,-34 184,-12 130,16" fill="url(#plotHighlight)" stroke="#E2C485" stroke-width="1.2"/>
+                      <!-- Landscaped Park Zone -->
+                      <polygon points="-50,48 8,18 62,46 4,76" fill="#1C543E" stroke="#E2C485" stroke-width="1.1"/>
+                      <circle cx="4" cy="46" r="10" fill="#2A7557" stroke="#E2C485" stroke-width="0.9"/>
+                      <circle cx="-18" cy="48" r="6" fill="#24684D"/>
+                      <circle cx="24" cy="45" r="7" fill="#24684D"/>
+                    </g>
+
+                    <!-- Architectural Compass Rose (Top Right) -->
+                    <g transform="translate(458, 56)" stroke="#E2C485" stroke-width="1">
+                      <circle cx="0" cy="0" r="24" stroke-opacity="0.45"/>
+                      <circle cx="0" cy="0" r="18" stroke-opacity="0.25" stroke-dasharray="2 3"/>
+                      <path d="M0 -21 L4 -4 L21 0 L4 4 L0 21 L-4 4 L-21 0 L-4 -4 Z" fill="#C8A25A" fill-opacity="0.35"/>
+                      <text x="0" y="-28" text-anchor="middle" fill="#E2C485" font-size="9" font-family="Plus Jakarta Sans" letter-spacing="1.5">N</text>
+                    </g>
+
+                    <!-- Architectural Scale & Location Stamp -->
+                    <g transform="translate(26, 34)">
+                      <rect x="0" y="0" width="184" height="32" rx="8" fill="#0B241B" fill-opacity="0.86" stroke="#C8A25A" stroke-opacity="0.45"/>
+                      <circle cx="16" cy="16" r="4" fill="#E2C485"/>
+                      <text x="29" y="20" fill="#F6F3EC" font-size="10.5" font-family="Plus Jakarta Sans" letter-spacing="1.4">CHENNAI GROWTH ZONES</text>
+                    </g>
+
+                    <!-- Bottom Blueprint Legend Bar -->
+                    <g transform="translate(26, 344)">
+                      <text x="0" y="14" fill="#E2C485" font-size="10" font-family="Plus Jakarta Sans" letter-spacing="1.8">MASTERPLOT SURVEY &bull; CMDA / DTCP CORRIDORS</text>
+                      <line x1="0" y1="24" x2="140" y2="24" stroke="#C8A25A" stroke-width="1.2"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Floating Quick Action "Free Site Visit" Glass Card -->
+                <div class="mt-4 rounded-2xl bg-emeraldDeep/90 border border-gold/30 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-float">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-goldLight font-semibold">Complimentary Guided Tour</p>
+                    <p class="font-serif text-xl text-alabaster mt-0.5">Schedule Your Free Site Visit</p>
+                    <p class="text-xs text-alabaster/70 mt-0.5">Kolathur &bull; Madhavaram &bull; OMR &bull; Oragadam</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <a href="https://wa.me/919600032372?text=Hello%20Welcome%20Solutions%2C%20I%20would%20like%20to%20book%20a%20Free%20Site%20Visit%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl bg-gold text-emeraldDeep font-semibold text-xs uppercase tracking-wider hover:bg-goldLight transition-colors">
+                      WhatsApp
+                    </a>
+                    <button onclick="navigateTo('contact')" class="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl border border-gold/40 text-goldLight font-medium text-xs uppercase tracking-wider hover:bg-emeraldSurface transition-colors">
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. REFINED GOLD-BORDERED MARQUEE RIBBON (Chennai Growth Locations & Promises) -->
+      <div class="relative bg-emeraldDark border-y border-gold/30 py-4 overflow-hidden">
+        <div class="animate-marquee flex items-center gap-10 whitespace-nowrap">
+          <!-- Set 1 -->
+          <div class="flex items-center gap-10 text-xs sm:text-sm uppercase tracking-[0.24em] text-goldLight/90 font-medium">
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Kolathur</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Madhavaram</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Red Hills</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Oragadam</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>OMR Corridor</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sriperumbudur</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Guduvanchery</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Avadi</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Thiruvallur</span>
+            <span class="flex items-center gap-3 text-alabaster"><span class="w-1.5 h-1.5 rounded-full bg-goldLight"></span>Free Site Visits &bull; Bank Loan Assistance</span>
+          </div>
+          <!-- Set 2 (Seamless Loop) -->
+          <div class="flex items-center gap-10 text-xs sm:text-sm uppercase tracking-[0.24em] text-goldLight/90 font-medium" aria-hidden="true">
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Kolathur</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Madhavaram</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Red Hills</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Oragadam</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>OMR Corridor</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sriperumbudur</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Guduvanchery</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Avadi</span>
+            <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Thiruvallur</span>
+            <span class="flex items-center gap-3 text-alabaster"><span class="w-1.5 h-1.5 rounded-full bg-goldLight"></span>Free Site Visits &bull; Bank Loan Assistance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. ABOUT SNAPSHOT & MISSION EDITORIAL SPLIT (Textured Alabaster) -->
+      <div class="bg-alabaster-textured py-20 sm:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Editorial Left -->
+            <div class="lg:col-span-6 reveal">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-10 h-[1px] bg-gold"></span>
+                <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Our Mission &amp; Philosophy</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep leading-[1.12] font-medium">
+                Making Land Ownership <span class="italic text-goldDim">Simple, Transparent</span> &amp; Rewarding.
+              </h2>
+              <div class="mt-7 space-y-5 text-sage text-base leading-relaxed">
+                <p class="editorial-dropcap">
+                  Our mission is to make property buying simple, transparent, secure, and rewarding. Whether you are looking to build your dream home, invest for your family's future, or grow your wealth through real estate, we are here to guide you every step of the way.
+                </p>
+                <p>
+                  Headquartered in Kolathur, Chennai, <strong class="text-emeraldDeep font-semibold">Welcome Solutions</strong> curates high-potential residential plots and investment lands across Chennai's most promising infrastructure and residential growth corridors.
+                </p>
+              </div>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <button onclick="navigateTo('about')" class="px-6 py-3 rounded-xl bg-emeraldDeep text-alabaster text-xs uppercase tracking-[0.18em] font-semibold hover:bg-emeraldSurface transition-all flex items-center gap-2.5 shadow-luxury">
+                  <span>Discover Our Story</span>
+                  <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </button>
+                <a href="tel:+919600032372" class="text-xs uppercase tracking-[0.18em] font-semibold text-emeraldDeep hover:text-goldDim transition-colors px-2 py-2">
+                  Speak with an Advisor &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Pillars Card Right -->
+            <div class="lg:col-span-6 reveal reveal-delay-2">
+              <div class="rounded-3xl bg-white/80 backdrop-blur-md border border-emeraldDeep/10 shadow-luxury p-7 sm:p-9 relative bg-diagonal-brass">
+                <div class="flex items-center justify-between border-b border-emeraldDeep/10 pb-5 mb-6">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-goldDim font-semibold">The Welcome Solutions Standard</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-emeraldDeep mt-1">Four Pillars of Secure Buying</h3>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center font-serif text-xl font-semibold">WS</div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl bg-alabaster border border-emeraldDeep/10 hover:border-gold/60 transition-all">
+                    <span class="text-xs font-semibold text-goldDim tracking-widest">01 / SIMPLE</span>
+                    <h4 class="font-serif text-xl text-emeraldDeep font-semibold mt-1">Clear Plot Shortlisting</h4>
+                    <p class="text-xs text-sage leading-relaxed mt-1.5">Handpicked house sites &amp; investment plots matched precisely to your family's budget and location preferences.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-alabaster border border-emeraldDeep/10 hover:border-gold/60 transition-all">
+                    <span class="text-xs font-semibold text-goldDim tracking-widest">02 / TRANSPARENT</span>
+                    <h4 class="font-serif text-xl text-emeraldDeep font-semibold mt-1">Honest Documentation</h4>
+                    <p class="text-xs text-sage leading-relaxed mt-1.5">Complete clarity on pricing, approvals, and paperwork with a zero-hidden-surprises business approach.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-alabaster border border-emeraldDeep/10 hover:border-gold/60 transition-all">
+                    <span class="text-xs font-semibold text-goldDim tracking-widest">03 / SECURE</span>
+                    <h4 class="font-serif text-xl text-emeraldDeep font-semibold mt-1">Bank Loan Support</h4>
+                    <p class="text-xs text-sage leading-relaxed mt-1.5">End-to-end bank loan guidance and legal verification to protect your hard-earned investment.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-alabaster border border-emeraldDeep/10 hover:border-gold/60 transition-all">
+                    <span class="text-xs font-semibold text-goldDim tracking-widest">04 / REWARDING</span>
+                    <h4 class="font-serif text-xl text-emeraldDeep font-semibold mt-1">High-Growth Corridors</h4>
+                    <p class="text-xs text-sage leading-relaxed mt-1.5">Strategic Chennai neighborhoods positioned for strong residential livability and long-term appreciation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D. ASYMMETRICAL BENTO GRID OF SERVICES PREVIEW -->
+      <div class="bg-limestone-textured py-20 sm:py-28 border-y border-emeraldDeep/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-10 h-[1px] bg-gold"></span>
+                <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Property Sale Services</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-medium">Our Specialized <span class="italic text-goldDim">Real Estate</span> Services</h2>
+            </div>
+            <button onclick="navigateTo('services')" class="self-start md:self-auto px-6 py-3 rounded-xl border border-emeraldDeep/25 bg-alabaster hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep text-xs uppercase tracking-[0.18em] font-semibold transition-all">
+              View All 7 Services &amp; Loan Calculator &rarr;
+            </button>
+          </div>
+
+          <!-- Asymmetrical Bento Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <!-- Feature Bento 1 (Large Dark Emerald Card) -->
+            <div onclick="navigateTo('services')" class="md:col-span-7 luxury-card-dark rounded-3xl p-8 flex flex-col justify-between min-h-[270px] cursor-pointer reveal">
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-gold/15 border border-gold/40 text-goldLight">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5M9 20v-6h6v6"/></svg>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-goldLight/80 border border-gold/30 px-3 py-1 rounded-full">01 / Signature</span>
+              </div>
+              <div class="mt-8">
+                <h3 class="font-serif text-3xl text-alabaster font-medium">Residential Plots &amp; House Sites</h3>
+                <p class="text-sm text-alabaster/75 mt-2.5 max-w-xl leading-relaxed">Carefully vetted, ready-to-construct residential plots and family house sites across Chennai's peaceful neighborhoods with clear road access and strong civic infrastructure.</p>
+              </div>
+            </div>
+
+            <!-- Bento 2 (Alabaster Card) -->
+            <div onclick="navigateTo('services')" class="md:col-span-5 luxury-card rounded-3xl bg-alabaster border border-emeraldDeep/12 p-7 flex flex-col justify-between cursor-pointer reveal reveal-delay-1">
+              <div class="flex items-start justify-between">
+                <div class="p-3 rounded-2xl bg-emeraldDeep/8 text-emeraldDeep">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                </div>
+                <span class="text-xs font-semibold tracking-widest text-goldDim">02</span>
+              </div>
+              <div class="mt-6">
+                <h3 class="font-serif text-2xl sm:text-3xl text-emeraldDeep font-medium">Premium Real Estate Investments</h3>
+                <p class="text-sm text-sage mt-2 leading-relaxed">High-appreciation land parcels curated for wealth creation and multi-generational security in emerging hubs.</p>
+              </div>
+            </div>
+
+            <!-- Bento 3 -->
+            <div onclick="navigateTo('services')" class="md:col-span-4 luxury-card rounded-3xl bg-alabaster border border-emeraldDeep/12 p-7 cursor-pointer reveal">
+              <div class="flex items-center justify-between mb-5">
+                <div class="p-3 rounded-2xl bg-emeraldDeep/8 text-emeraldDeep">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33"/></svg>
+                </div>
+                <span class="text-xs font-semibold tracking-widest text-goldDim">03</span>
+              </div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-medium">Affordable Property Opportunities</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Smartly priced entry-level plots designed for first-time buyers and young families without compromising location quality.</p>
+            </div>
+
+            <!-- Bento 4 -->
+            <div onclick="navigateTo('services')" class="md:col-span-4 luxury-card rounded-3xl bg-alabaster border border-emeraldDeep/12 p-7 cursor-pointer reveal reveal-delay-1">
+              <div class="flex items-center justify-between mb-5">
+                <div class="p-3 rounded-2xl bg-emeraldDeep/8 text-emeraldDeep">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
+                </div>
+                <span class="text-xs font-semibold tracking-widest text-goldDim">04</span>
+              </div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-medium">Bank Loan Assistance</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Seamless guidance for plot purchase loans with leading banks, document checklists, and quick approval coordination.</p>
+            </div>
+
+            <!-- Bento 5 -->
+            <div onclick="navigateTo('contact')" class="md:col-span-4 luxury-card rounded-3xl bg-gradient-to-br from-gold/25 via-alabaster to-alabaster border border-gold/45 p-7 cursor-pointer reveal reveal-delay-2">
+              <div class="flex items-center justify-between mb-5">
+                <div class="p-3 rounded-2xl bg-emeraldDeep text-goldLight">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                </div>
+                <span class="text-[10px] uppercase tracking-widest font-semibold text-emeraldDeep bg-gold/40 px-2.5 py-1 rounded-full">Complimentary</span>
+              </div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-medium">Free Site Visits &amp; Buying Guidance</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Experience plots firsthand with our dedicated property advisors across Chennai's prime &amp; emerging growth areas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1E. FEATURED PLOT OPPORTUNITIES PREVIEW (3 Highlight Cards) -->
+      <div class="bg-alabaster-textured py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-10 h-[1px] bg-gold"></span>
+                <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Curated Opportunities</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-medium">Featured Chennai <span class="italic text-goldDim">Plot Corridors</span></h2>
+            </div>
+            <button onclick="navigateTo('properties')" class="self-start md:self-auto px-6 py-3 rounded-xl bg-emeraldDeep text-alabaster hover:bg-emeraldSurface text-xs uppercase tracking-[0.18em] font-semibold transition-all shadow-luxury">
+              View All Properties &rarr;
+            </button>
+          </div>
+
+          <!-- Dynamically hydrated with 3 featured plots from JS -->
+          <div id="home-featured-properties" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+      </div>
+
+      <!-- 1F. WHY CHOOSE WELCOME SOLUTIONS? (6-Card Dark Emerald Textured Showcase) -->
+      <div class="relative overflow-hidden bg-emerald-blueprint py-20 sm:py-28">
+        <!-- Subtle Drifting Topographic Lines -->
+        <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none animate-topo-slow" viewBox="0 0 1440 700" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C8A25A" stroke-width="0.9">
+            <path d="M-100 120 Q360 260 720 110 T1540 160"/>
+            <path d="M-100 240 Q380 390 740 230 T1540 280"/>
+            <path d="M-100 370 Q400 520 760 360 T1540 410"/>
+            <path d="M-100 510 Q420 650 780 500 T1540 540"/>
+          </g>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <div class="inline-flex items-center gap-3 mb-3">
+              <span class="w-8 h-[1px] bg-gold"></span>
+              <span class="text-xs uppercase tracking-[0.26em] text-goldLight font-semibold">The Welcome Advantage</span>
+              <span class="w-8 h-[1px] bg-gold"></span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl text-alabaster font-medium">Why Choose <span class="italic text-goldLight">Welcome Solutions?</span></h2>
+            <p class="mt-4 text-sm sm:text-base text-alabaster/75 font-light">Built on trust, local Chennai market mastery, and genuine commitment to your family's land ownership journey.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Pillar 1 -->
+            <div class="luxury-card-dark rounded-2xl p-7 reveal">
+              <span class="absolute top-3 right-4 font-serif text-3xl text-gold/20 font-semibold">01</span>
+              <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 text-goldLight flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-alabaster font-medium">Trusted Property Guidance</h3>
+              <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">Honest, client-first real estate consultation backed by deep knowledge of Chennai residential and land markets.</p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="luxury-card-dark rounded-2xl p-7 reveal reveal-delay-1">
+              <span class="absolute top-3 right-4 font-serif text-3xl text-gold/20 font-semibold">02</span>
+              <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 text-goldLight flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-alabaster font-medium">Affordable Prices &amp; Attractive Deals</h3>
+              <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">Competitive pricing and thoughtfully structured plot deals tailored to maximize value for homebuilders and investors alike.</p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="luxury-card-dark rounded-2xl p-7 reveal reveal-delay-2">
+              <span class="absolute top-3 right-4 font-serif text-3xl text-gold/20 font-semibold">03</span>
+              <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 text-goldLight flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-alabaster font-medium">Carefully Selected Locations</h3>
+              <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">Every land parcel is shortlisted for road connectivity, metro/highway access, groundwater, and residential livability.</p>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="luxury-card-dark rounded-2xl p-7 reveal">
+              <span class="absolute top-3 right-4 font-serif text-3xl text-gold/20 font-semibold">04</span>
+              <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 text-goldLight flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-alabaster font-medium">Transparent Business Approach</h3>
+              <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">Direct communication, clear title verification, and straightforward transaction terms from your first visit to registration.</p>
+            </div>
+
+            <!-- Pillar 5 -->
+            <div class="luxury-card-dark rounded-2xl p-7 reveal reveal-delay-1">
+              <span class="absolute top-3 right-4 font-serif text-3xl text-gold/20 font-semibold">05</span>
+              <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 text-goldLight flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-alabaster font-medium">Customer-Friendly Service</h3>
+              <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">Warm, patient, zero-pressure support—including complimentary site tours and personalized handholding at every step.</p>
+            </div>
+
+            <!-- Pillar 6 -->
+            <div class="luxury-card-dark rounded-2xl p-7 reveal reveal-delay-2">
+              <span class="absolute top-3 right-4 font-serif text-3xl text-gold/20 font-semibold">06</span>
+              <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 text-goldLight flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-alabaster font-medium">Excellent Investment Opportunities</h3>
+              <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">High-growth Chennai corridors chosen for strong capital appreciation, upcoming infrastructure, and enduring resale demand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1G. CINEMATIC CTA BANNER ("Invest Today. Build Tomorrow.") -->
+      <div class="bg-alabaster-textured py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+          <div class="relative rounded-3xl overflow-hidden bg-emerald-blueprint border border-gold/40 p-8 sm:p-14 lg:p-16 text-center shadow-cardDark">
+            <!-- Architectural Framing Corners -->
+            <span class="absolute top-5 left-5 w-6 h-6 border-t-2 border-l-2 border-gold/60 rounded-tl-md"></span>
+            <span class="absolute top-5 right-5 w-6 h-6 border-t-2 border-r-2 border-gold/60 rounded-tr-md"></span>
+            <span class="absolute bottom-5 left-5 w-6 h-6 border-b-2 border-l-2 border-gold/60 rounded-bl-md"></span>
+            <span class="absolute bottom-5 right-5 w-6 h-6 border-b-2 border-r-2 border-gold/60 rounded-br-md"></span>
+
+            <p class="text-xs uppercase tracking-[0.28em] text-goldLight font-semibold mb-4">Take Your First Step</p>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-alabaster font-medium">
+              Invest Today. <span class="italic text-goldLight">Build Tomorrow.</span>
+            </h2>
+            <p class="mt-5 text-base sm:text-lg text-alabaster/80 max-w-2xl mx-auto font-light leading-relaxed">
+              Your dream of owning land is closer than you think! Discover the right property with Welcome Solutions and take the first step toward a brighter, more secure future.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+              <a href="tel:+919600032372" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-goldGlow hover:brightness-105 transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span>Call +91 96000 32372</span>
+              </a>
+              <a href="https://wa.me/919600032372?text=Hello%20Welcome%20Solutions%2C%20I%20would%20like%20to%20know%20about%20current%20plots%20and%20land%20opportunities%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl border border-gold/50 bg-emeraldSurface/80 text-goldLight hover:bg-emeraldMuted font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] transition-all">
+                Chat on WhatsApp
+              </a>
+              <button onclick="navigateTo('contact')" class="px-7 py-3.5 rounded-xl border border-alabaster/25 text-alabaster hover:border-goldLight hover:text-goldLight font-medium text-xs sm:text-sm uppercase tracking-[0.16em] transition-all">
+                Book Free Site Visit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: PROPERTIES PAGE (Chennai Plots & Growth Corridors)
+         ====================================================================== -->
+    <section id="page-properties" class="page-view">
+      <!-- Page Header -->
+      <div class="relative overflow-hidden bg-emerald-blueprint pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none animate-topo" viewBox="0 0 1440 480" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C8A25A" stroke-width="0.9">
+            <path d="M-60 90 C320 20, 620 210, 1020 90 C1220 30, 1360 150, 1500 80"/>
+            <path d="M-60 200 C340 130, 640 310, 1040 190 C1240 130, 1380 250, 1500 180"/>
+            <path d="M-60 320 C360 250, 660 420, 1060 300 C1260 240, 1400 360, 1500 290"/>
+          </g>
+        </svg>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs uppercase tracking-[0.26em] text-goldLight font-semibold mb-3 reveal">Chennai Real Estate Portfolio</p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-alabaster font-medium reveal reveal-delay-1">
+            Residential Plots &amp; <span class="italic text-goldLight">Growth Corridors</span>
+          </h1>
+          <p class="mt-4 text-base text-alabaster/75 max-w-2xl font-light leading-relaxed reveal reveal-delay-2">
+            Explore curated residential house sites, affordable villa plots, and high-appreciation investment land opportunities across Chennai's premier developing neighborhoods.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Bar + Property Showcase -->
+      <div class="bg-alabaster-textured py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Filter Control Panel -->
+          <div class="rounded-2xl bg-white/85 backdrop-blur-md border border-emeraldDeep/12 shadow-luxury p-4 sm:p-5 mb-8 reveal">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <!-- Category Filter Pills -->
+              <div id="property-category-filters" class="flex flex-wrap items-center gap-2">
+                <button data-cat="All" onclick="setPropertyCategory('All')" class="prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-emeraldDeep text-goldLight transition-all">All</button>
+                <button data-cat="Residential Plots" onclick="setPropertyCategory('Residential Plots')" class="prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-limestone text-emeraldDeep hover:bg-emeraldDeep/10 transition-all">Residential Plots</button>
+                <button data-cat="Investment Land" onclick="setPropertyCategory('Investment Land')" class="prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-limestone text-emeraldDeep hover:bg-emeraldDeep/10 transition-all">Investment Land</button>
+                <button data-cat="Affordable Plots" onclick="setPropertyCategory('Affordable Plots')" class="prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-limestone text-emeraldDeep hover:bg-emeraldDeep/10 transition-all">Affordable Plots</button>
+                <button data-cat="Prime Growth Corridors" onclick="setPropertyCategory('Prime Growth Corridors')" class="prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-limestone text-emeraldDeep hover:bg-emeraldDeep/10 transition-all">Prime Growth Corridors</button>
+              </div>
+
+              <!-- Budget Selector -->
+              <div class="flex items-center gap-3 shrink-0">
+                <label for="budget-filter" class="text-xs uppercase tracking-widest text-sage font-semibold">Budget:</label>
+                <select id="budget-filter" onchange="renderPropertiesGrid()" class="rounded-xl border border-emeraldDeep/20 bg-alabaster px-3.5 py-2 text-xs font-semibold text-emeraldDeep focus:outline-none focus:border-gold">
+                  <option value="all">All Budgets</option>
+                  <option value="under18">Under ₹18 Lakhs</option>
+                  <option value="18to35">₹18L – ₹35 Lakhs</option>
+                  <option value="above35">₹35 Lakhs+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transparent Inventory Note -->
+          <div class="rounded-2xl border border-gold/40 bg-gold/10 px-5 py-3.5 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 reveal">
+            <div class="flex items-start sm:items-center gap-3">
+              <svg class="w-5 h-5 text-goldDim shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+              <p class="text-xs sm:text-sm text-emeraldDeep/90">
+                <strong>Note:</strong> Featured listings showcase typical available plot categories &amp; high-growth Chennai corridors. Contact Welcome Solutions for live plot availability, exact layouts, and today's best pricing.
+              </p>
+            </div>
+            <a href="tel:+919600032372" class="shrink-0 text-xs uppercase tracking-widest font-semibold text-emeraldDeep underline decoration-gold underline-offset-4 hover:text-goldDim">Call for Live Inventory</a>
+          </div>
+
+          <!-- Properties Grid -->
+          <div id="properties-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+          <!-- Empty State -->
+          <div id="properties-empty" class="hidden text-center py-16 rounded-3xl bg-white/70 border border-emeraldDeep/10">
+            <p class="font-serif text-3xl text-emeraldDeep">No exact matches in this filter.</p>
+            <p class="text-sm text-sage mt-2">Reset filters or call us directly for off-market plots tailored to your budget.</p>
+            <button onclick="resetPropertyFilters()" class="mt-5 px-6 py-2.5 rounded-xl bg-emeraldDeep text-goldLight text-xs uppercase tracking-widest font-semibold">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: SERVICES PAGE (All 7 Services + Loan & Land Appreciation Calculator)
+         ====================================================================== -->
+    <section id="page-services" class="page-view">
+      <!-- Page Header -->
+      <div class="relative overflow-hidden bg-emerald-blueprint pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none animate-topo-slow" viewBox="0 0 1440 480" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C8A25A" stroke-width="0.9">
+            <path d="M-80 120 Q360 30 760 180 T1520 110"/>
+            <path d="M-80 240 Q360 150 760 300 T1520 230"/>
+            <path d="M-80 360 Q360 270 760 420 T1520 350"/>
+          </g>
+        </svg>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs uppercase tracking-[0.26em] text-goldLight font-semibold mb-3 reveal">Property Sale &amp; Advisory</p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-alabaster font-medium reveal reveal-delay-1">
+            End-to-End Real Estate <span class="italic text-goldLight">Services</span>
+          </h1>
+          <p class="mt-4 text-base text-alabaster/75 max-w-2xl font-light leading-relaxed reveal reveal-delay-2">
+            From selecting the right residential plot and arranging complimentary site visits to securing smooth bank loan approvals—we handle every stage with precision and care.
+          </p>
+        </div>
+      </div>
+
+      <!-- All 7 Core Services Showcase -->
+      <div class="bg-alabaster-textured py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Comprehensive Solutions</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-medium mt-2">Our 7 Core Services</h2>
+          </div>
+
+          <!-- Dynamically populated 7 Services Grid -->
+          <div id="all-services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Plot Loan & Land Investment Estimator -->
+      <div class="bg-emerald-blueprint py-20 sm:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+            <span class="text-xs uppercase tracking-[0.26em] text-goldLight font-semibold">Bank Loan Assistance &amp; Planning Tool</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-alabaster font-medium mt-2">Plot Loan EMI &amp; <span class="italic text-goldLight">Land Growth Estimator</span></h2>
+            <p class="text-sm sm:text-base text-alabaster/75 mt-3 font-light">Plan your monthly budget and explore potential 5-year land appreciation across Chennai's emerging corridors.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+            <!-- Left Controls -->
+            <div class="lg:col-span-7 rounded-3xl bg-emeraldSurface/75 backdrop-blur-xl border border-gold/30 p-6 sm:p-9 space-y-6">
+              <!-- Plot Value -->
+              <div>
+                <div class="flex justify-between items-baseline mb-2">
+                  <label for="calc-price" class="text-xs uppercase tracking-widest text-alabaster/80 font-medium">Plot Value</label>
+                  <span id="calc-price-display" class="font-serif text-2xl text-goldLight font-semibold">₹25 Lakhs</span>
+                </div>
+                <input id="calc-price" type="range" min="8" max="150" step="1" value="25" class="gold-slider" oninput="updateCalculator()" />
+                <div class="flex justify-between text-[11px] text-alabaster/50 mt-1"><span>₹8 Lakhs</span><span>₹150 Lakhs</span></div>
+              </div>
+
+              <!-- Down Payment % -->
+              <div>
+                <div class="flex justify-between items-baseline mb-2">
+                  <label for="calc-down" class="text-xs uppercase tracking-widest text-alabaster/80 font-medium">Down Payment</label>
+                  <span id="calc-down-display" class="font-serif text-2xl text-goldLight font-semibold">20% (₹5.0 L)</span>
+                </div>
+                <input id="calc-down" type="range" min="10" max="50" step="5" value="20" class="gold-slider" oninput="updateCalculator()" />
+                <div class="flex justify-between text-[11px] text-alabaster/50 mt-1"><span>10%</span><span>50%</span></div>
+              </div>
+
+              <!-- Loan Tenure & Interest Rate -->
+              <div class="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <div class="flex justify-between items-baseline mb-2">
+                    <label for="calc-tenure" class="text-xs uppercase tracking-widest text-alabaster/80 font-medium">Loan Tenure</label>
+                    <span id="calc-tenure-display" class="font-serif text-2xl text-goldLight font-semibold">15 Years</span>
+                  </div>
+                  <input id="calc-tenure" type="range" min="5" max="25" step="1" value="15" class="gold-slider" oninput="updateCalculator()" />
+                </div>
+                <div>
+                  <div class="flex justify-between items-baseline mb-2">
+                    <label for="calc-rate" class="text-xs uppercase tracking-widest text-alabaster/80 font-medium">Interest Rate</label>
+                    <span id="calc-rate-display" class="font-serif text-2xl text-goldLight font-semibold">8.9% p.a.</span>
+                  </div>
+                  <input id="calc-rate" type="range" min="7.5" max="12" step="0.1" value="8.9" class="gold-slider" oninput="updateCalculator()" />
+                </div>
+              </div>
+
+              <!-- 5-Year Land Appreciation Projection Slider -->
+              <div class="pt-4 border-t border-gold/20">
+                <div class="flex justify-between items-baseline mb-2">
+                  <label for="calc-growth" class="text-xs uppercase tracking-widest text-goldLight font-semibold">Projected Annual Land Growth</label>
+                  <span id="calc-growth-display" class="font-serif text-2xl text-alabaster font-semibold">12% / yr</span>
+                </div>
+                <input id="calc-growth" type="range" min="6" max="18" step="1" value="12" class="gold-slider" oninput="updateCalculator()" />
+                <div class="flex justify-between text-[11px] text-alabaster/50 mt-1"><span>Conservative (6%)</span><span>High-Growth Corridor (18%)</span></div>
+              </div>
+            </div>
+
+            <!-- Right Live Summary Output -->
+            <div class="lg:col-span-5 rounded-3xl bg-alabaster border border-gold/50 p-6 sm:p-9 flex flex-col justify-between shadow-cardDark">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-goldDim font-semibold">Estimated Monthly Payment</p>
+                <p id="calc-emi-output" class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-semibold mt-1">₹20,167<span class="text-lg font-sans font-normal text-sage"> / mo</span></p>
+
+                <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-emeraldDeep/10">
+                  <div class="p-3.5 rounded-2xl bg-limestone">
+                    <p class="text-[10px] uppercase tracking-wider text-sage font-semibold">Loan Amount</p>
+                    <p id="calc-loan-amt" class="font-serif text-2xl text-emeraldDeep font-semibold mt-0.5">₹20.0 L</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-limestone">
+                    <p class="text-[10px] uppercase tracking-wider text-sage font-semibold">Total Interest</p>
+                    <p id="calc-total-interest" class="font-serif text-2xl text-emeraldDeep font-semibold mt-0.5">₹16.3 L</p>
+                  </div>
+                </div>
+
+                <!-- 5-Year Appreciation Visualizer -->
+                <div class="mt-6 p-4 rounded-2xl bg-emeraldDeep text-alabaster">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="uppercase tracking-widest text-goldLight font-semibold">5-Year Projected Value</span>
+                    <span id="calc-gain-badge" class="px-2.5 py-0.5 rounded-full bg-gold/20 text-goldLight font-semibold">+₹19.1 L Gain</span>
+                  </div>
+                  <p id="calc-future-val" class="font-serif text-3xl text-alabaster font-semibold mt-1.5">₹44.1 Lakhs</p>
+
+                  <!-- Visual Comparison Bars -->
+                  <div class="mt-4 space-y-2.5">
+                    <div>
+                      <div class="flex justify-between text-[11px] text-alabaster/70 mb-1"><span>Today's Investment</span><span id="bar-today-label">₹25.0 L</span></div>
+                      <div class="w-full h-2 rounded-full bg-emeraldSurface overflow-hidden">
+                        <div id="bar-today" class="h-full rounded-full bg-alabaster/60 transition-all duration-500" style="width: 56%;"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] text-goldLight mb-1"><span>Estimated Year 5 Value</span><span id="bar-future-label">₹44.1 L</span></div>
+                      <div class="w-full h-2 rounded-full bg-emeraldSurface overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-gold to-goldLight transition-all duration-500" style="width: 100%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <button onclick="requestLoanAssistance()" class="w-full py-3.5 rounded-xl bg-emeraldDeep text-goldLight hover:bg-emeraldSurface font-semibold text-xs uppercase tracking-[0.16em] transition-all">
+                  Get Bank Loan Assistance &rarr;
+                </button>
+                <p class="text-[10px] text-sage text-center mt-2.5">*Indicative calculations for planning. Actual bank rates &amp; market appreciation vary.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Buying Journey Timeline -->
+      <div class="bg-limestone-textured py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">How We Work</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-medium mt-2">Your 4-Step Land Ownership Journey</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            <div class="luxury-card rounded-3xl bg-alabaster border border-emeraldDeep/12 p-7 reveal">
+              <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight font-serif text-2xl font-semibold flex items-center justify-center mb-5">01</div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Consultation &amp; Guidance</h3>
+              <p class="text-sm text-sage mt-2.5 leading-relaxed">Share your budget, preferred Chennai zone, and goals. We shortlist verified residential plots or investment lands tailored to you.</p>
+            </div>
+            <div class="luxury-card rounded-3xl bg-alabaster border border-emeraldDeep/12 p-7 reveal reveal-delay-1">
+              <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight font-serif text-2xl font-semibold flex items-center justify-center mb-5">02</div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Free Guided Site Visit</h3>
+              <p class="text-sm text-sage mt-2.5 leading-relaxed">Inspect the neighborhood, approach roads, surroundings, and plot dimensions in person with our dedicated local advisor.</p>
+            </div>
+            <div class="luxury-card rounded-3xl bg-alabaster border border-emeraldDeep/12 p-7 reveal reveal-delay-2">
+              <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight font-serif text-2xl font-semibold flex items-center justify-center mb-5">03</div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Transparent Legal &amp; Loan Support</h3>
+              <p class="text-sm text-sage mt-2.5 leading-relaxed">Review title documents transparently and receive hands-on bank loan processing assistance for stress-free financing.</p>
+            </div>
+            <div class="luxury-card rounded-3xl bg-alabaster border border-gold/50 p-7 reveal reveal-delay-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold to-goldLight text-emeraldDeep font-serif text-2xl font-semibold flex items-center justify-center mb-5">04</div>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Registration &amp; Ownership</h3>
+              <p class="text-sm text-sage mt-2.5 leading-relaxed">Smooth documentation and registration handover—marking the proud start of your family's land ownership legacy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: ABOUT US PAGE
+         ====================================================================== -->
+    <section id="page-about" class="page-view">
+      <!-- Page Header -->
+      <div class="relative overflow-hidden bg-emerald-blueprint pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none animate-topo" viewBox="0 0 1440 480" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C8A25A" stroke-width="0.9">
+            <path d="M-60 100 C300 220, 660 20, 1080 150 C1260 210, 1400 100, 1520 140"/>
+            <path d="M-60 240 C300 360, 660 160, 1080 290 C1260 350, 1400 240, 1520 280"/>
+            <path d="M-60 380 C300 490, 660 300, 1080 420 C1260 470, 1400 370, 1520 400"/>
+          </g>
+        </svg>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs uppercase tracking-[0.26em] text-goldLight font-semibold mb-3 reveal">About Welcome Solutions</p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-alabaster font-medium reveal reveal-delay-1">
+            Your Trust. Your Property. <span class="italic text-goldLight">Your Future.</span>
+          </h1>
+          <p class="mt-4 text-base text-alabaster/75 max-w-2xl font-light leading-relaxed reveal reveal-delay-2">
+            Dedicated real estate advisors helping families and investors acquire secure residential plots and high-potential land across Chennai.
+          </p>
+        </div>
+      </div>
+
+      <!-- Luxury Editorial Magazine Story Section -->
+      <div class="bg-alabaster-textured py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-7 space-y-6 reveal">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-[1px] bg-gold"></span>
+                <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Who We Are</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep leading-[1.12] font-medium">
+                Building Lasting Wealth &amp; Dream Homes Through <span class="italic text-goldDim">Trusted Guidance.</span>
+              </h2>
+              <p class="editorial-dropcap text-base sm:text-lg text-ink/85 leading-relaxed">
+                Welcome Solutions is your trusted partner in finding the perfect property and securing your future through smart real estate investments. We specialize in residential plots, premium land, investment properties, and affordable property opportunities across Chennai and surrounding growth locations.
+              </p>
+              <p class="text-base text-sage leading-relaxed">
+                Our mission is to make property buying simple, transparent, secure, and rewarding. Whether you are looking to build your dream home, invest for your family's future, or grow your wealth through real estate, we are here to guide you every step of the way.
+              </p>
+              <blockquote class="border-l-2 border-gold pl-6 py-2 my-6 bg-limestone/60 rounded-r-2xl pr-6">
+                <p class="font-serif text-2xl sm:text-3xl italic text-emeraldDeep leading-snug">
+                  "Your dream of owning land is closer than you think! Discover the right property with Welcome Solutions and take the first step toward a brighter, more secure future."
+                </p>
+                <footer class="text-xs uppercase tracking-[0.2em] text-goldDim font-semibold mt-3">&mdash; WELCOME SOLUTIONS, CHENNAI</footer>
+              </blockquote>
+            </div>
+
+            <!-- Founder / Advisor Trust Promise Card -->
+            <div class="lg:col-span-5 reveal reveal-delay-2">
+              <div class="rounded-3xl bg-emerald-blueprint border border-gold/40 p-8 text-alabaster shadow-cardDark relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-gold/20 border border-gold/50 flex items-center justify-center font-serif text-2xl text-goldLight font-semibold">WS</div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-goldLight font-semibold">Advisor Trust Promise</p>
+                    <h3 class="font-serif text-2xl text-alabaster">Welcome Solutions Office</h3>
+                  </div>
+                </div>
+                <p class="text-sm text-alabaster/80 leading-relaxed mb-6">
+                  Every buyer deserves honest market insight, clear documentation, and respectful service. Visit our Kolathur office or call us directly for a transparent one-on-one property consultation.
+                </p>
+                <div class="space-y-4 border-t border-gold/25 pt-5 text-sm">
+                  <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                    <span class="text-alabaster/85">No. 65, Poongavanam Street, Kolathur, Chennai - 600099</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <a href="tel:+919600032372" class="text-goldLight hover:underline">+91 96000 32372</a>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                    <a href="mailto:senthil365365365@gmail.com" class="text-alabaster/85 hover:text-goldLight break-all">senthil365365365@gmail.com</a>
+                  </div>
+                </div>
+                <button onclick="navigateTo('contact')" class="mt-7 w-full py-3 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs uppercase tracking-[0.16em] hover:brightness-105 transition-all">
+                  Meet Us or Book a Free Site Visit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Chennai Growth Corridors Explorer -->
+      <div class="bg-limestone-textured py-20 sm:py-24 border-y border-emeraldDeep/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+            <div>
+              <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Strategic Market Insight</span>
+              <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-medium mt-2">Chennai Growth Corridors Explorer</h2>
+            </div>
+            <!-- Interactive Zone Chips -->
+            <div class="flex flex-wrap gap-2">
+              <button data-zone="north" onclick="selectZone('north')" class="zone-chip px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold bg-emeraldDeep text-goldLight transition-all">North Chennai</button>
+              <button data-zone="west" onclick="selectZone('west')" class="zone-chip px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold bg-alabaster text-emeraldDeep border border-emeraldDeep/15 hover:border-gold transition-all">West Chennai</button>
+              <button data-zone="south" onclick="selectZone('south')" class="zone-chip px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold bg-alabaster text-emeraldDeep border border-emeraldDeep/15 hover:border-gold transition-all">South Chennai</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Corridor Detail Panel -->
+          <div id="corridor-explorer-card" class="rounded-3xl bg-white/85 backdrop-blur-md border border-emeraldDeep/12 shadow-luxury p-7 sm:p-10 reveal"></div>
+        </div>
+      </div>
+
+      <!-- All 6 "Why Choose Welcome Solutions?" Values Detailed -->
+      <div class="bg-alabaster-textured py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs uppercase tracking-[0.26em] text-goldDim font-semibold">Core Values</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep font-medium mt-2">Why Families Trust Welcome Solutions</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="luxury-card rounded-2xl bg-white/85 border border-emeraldDeep/10 p-6 reveal">
+              <p class="text-xs uppercase tracking-widest text-goldDim font-semibold mb-2">Value 01</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Trusted Property Guidance</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Unbiased comparisons across layouts, honest neighborhood insights, and guidance grounded in your family's long-term well-being.</p>
+            </div>
+            <div class="luxury-card rounded-2xl bg-white/85 border border-emeraldDeep/10 p-6 reveal reveal-delay-1">
+              <p class="text-xs uppercase tracking-widest text-goldDim font-semibold mb-2">Value 02</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Affordable Prices &amp; Attractive Deals</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Carefully negotiated land rates across budget-friendly and premium corridors so every rupee works harder for your future.</p>
+            </div>
+            <div class="luxury-card rounded-2xl bg-white/85 border border-emeraldDeep/10 p-6 reveal reveal-delay-2">
+              <p class="text-xs uppercase tracking-widest text-goldDim font-semibold mb-2">Value 03</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Carefully Selected Locations</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">We focus strictly on livable, well-connected growth zones near schools, transit links, IT/industrial hubs, and daily essentials.</p>
+            </div>
+            <div class="luxury-card rounded-2xl bg-white/85 border border-emeraldDeep/10 p-6 reveal">
+              <p class="text-xs uppercase tracking-widest text-goldDim font-semibold mb-2">Value 04</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Transparent Business Approach</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Full clarity on layout approvals, square-foot pricing, and registration procedures with open documentation review.</p>
+            </div>
+            <div class="luxury-card rounded-2xl bg-white/85 border border-emeraldDeep/10 p-6 reveal reveal-delay-1">
+              <p class="text-xs uppercase tracking-widest text-goldDim font-semibold mb-2">Value 05</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Customer-Friendly Service</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Prompt responses via call or WhatsApp, punctual free site visits, and supportive coordination before and after registration.</p>
+            </div>
+            <div class="luxury-card rounded-2xl bg-white/85 border border-emeraldDeep/10 p-6 reveal reveal-delay-2">
+              <p class="text-xs uppercase tracking-widest text-goldDim font-semibold mb-2">Value 06</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Excellent Investment Opportunities</h3>
+              <p class="text-sm text-sage mt-2 leading-relaxed">Positioned ahead of Chennai's expanding metro lines, outer ring roads, and residential clusters for lasting appreciation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 5: CONTACT & FREE SITE VISIT PAGE
+         ====================================================================== -->
+    <section id="page-contact" class="page-view">
+      <!-- Page Header -->
+      <div class="relative overflow-hidden bg-emerald-blueprint pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none animate-topo-slow" viewBox="0 0 1440 480" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C8A25A" stroke-width="0.9">
+            <path d="M-80 140 C380 40, 740 240, 1140 120 C1300 70, 1420 150, 1520 120"/>
+            <path d="M-80 280 C380 180, 740 380, 1140 260 C1300 210, 1420 290, 1520 260"/>
+          </g>
+        </svg>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs uppercase tracking-[0.26em] text-goldLight font-semibold mb-3 reveal">Connect With Welcome Solutions</p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-alabaster font-medium reveal reveal-delay-1">
+            Book Your <span class="italic text-goldLight">Free Site Visit</span>
+          </h1>
+          <p class="mt-4 text-base text-alabaster/75 max-w-2xl font-light leading-relaxed reveal reveal-delay-2">
+            Speak directly with our Chennai property advisors, visit our Kolathur office, or schedule a complimentary guided tour of residential plots and investment lands.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form & Direct Contact Cards -->
+      <div class="bg-alabaster-textured py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+            <!-- Left Interactive "Book a Free Site Visit" Form -->
+            <div class="lg:col-span-7 reveal">
+              <div class="rounded-3xl bg-white/90 backdrop-blur-md border border-emeraldDeep/12 shadow-luxury p-7 sm:p-10">
+                <div class="flex items-center justify-between border-b border-emeraldDeep/10 pb-5 mb-7">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-goldDim font-semibold">Complimentary Consultation</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-medium mt-1">Schedule a Free Site Visit</h2>
+                  </div>
+                  <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldDeep/8 text-emeraldDeep text-[11px] font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Fast Response
+                  </span>
+                </div>
+
+                <!-- Interactive Form -->
+                <form id="site-visit-form" onsubmit="handleSiteVisitSubmit(event)" class="space-y-5" novalidate>
+                  <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="visit-name" class="block text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2">Full Name *</label>
+                      <input id="visit-name" type="text" required placeholder="e.g., Karthik Subramanian" class="w-full rounded-xl border border-emeraldDeep/20 bg-alabaster px-4 py-3 text-sm text-ink placeholder:text-sage/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all" />
+                    </div>
+                    <div>
+                      <label for="visit-phone" class="block text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2">Phone / WhatsApp Number *</label>
+                      <input id="visit-phone" type="tel" required placeholder="e.g., 98400 XXXXX" class="w-full rounded-xl border border-emeraldDeep/20 bg-alabaster px-4 py-3 text-sm text-ink placeholder:text-sage/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all" />
+                    </div>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="visit-type" class="block text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2">Preferred Property Type</label>
+                      <select id="visit-type" class="w-full rounded-xl border border-emeraldDeep/20 bg-alabaster px-4 py-3 text-sm text-ink focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all">
+                        <option value="Residential Plots & House Sites">Residential Plots &amp; House Sites</option>
+                        <option value="Premium Real Estate Investments">Premium Real Estate Investments</option>
+                        <option value="Affordable Property Opportunities">Affordable Property Opportunities</option>
+                        <option value="Bank Loan & Buying Guidance">Bank Loan &amp; Buying Guidance</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="visit-location" class="block text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2">Preferred Location in Chennai</label>
+                      <select id="visit-location" class="w-full rounded-xl border border-emeraldDeep/20 bg-alabaster px-4 py-3 text-sm text-ink focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all">
+                        <option value="Kolathur / Madhavaram">Kolathur / Madhavaram</option>
+                        <option value="Red Hills / North Chennai">Red Hills / North Chennai</option>
+                        <option value="Oragadam / Sriperumbudur">Oragadam / Sriperumbudur</option>
+                        <option value="OMR / Kelambakkam">OMR / Kelambakkam</option>
+                        <option value="Guduvanchery / GST Road">Guduvanchery / GST Road</option>
+                        <option value="Avadi / Thiruvallur">Avadi / Thiruvallur</option>
+                        <option value="Open to Advisor Recommendation">Open to Advisor Recommendation</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="visit-date" class="block text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2">Preferred Visit Date</label>
+                    <input id="visit-date" type="date" class="w-full rounded-xl border border-emeraldDeep/20 bg-alabaster px-4 py-3 text-sm text-ink focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all" />
+                  </div>
+
+                  <div>
+                    <label for="visit-notes" class="block text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2">Budget / Additional Notes</label>
+                    <textarea id="visit-notes" rows="3" placeholder="Share your preferred plot size (sq.ft.), budget range, or whether you need bank loan assistance..." class="w-full rounded-xl border border-emeraldDeep/20 bg-alabaster px-4 py-3 text-sm text-ink placeholder:text-sage/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all"></textarea>
+                  </div>
+
+                  <!-- Inline Validation Feedback -->
+                  <div id="form-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700 font-medium"></div>
+
+                  <button type="submit" class="w-full py-4 rounded-xl bg-emeraldDeep text-goldLight hover:bg-emeraldSurface font-semibold text-xs sm:text-sm uppercase tracking-[0.18em] shadow-luxury transition-all flex items-center justify-center gap-2.5">
+                    <span>Confirm Free Site Visit Request</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                  </button>
+                </form>
+
+                <!-- Animated Confirmation State (Shown After Valid Submit) -->
+                <div id="form-confirmation" class="hidden py-4">
+                  <div class="rounded-2xl bg-emerald-blueprint border border-gold/40 p-6 sm:p-8 text-alabaster text-center">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-gold/20 border border-gold text-goldLight flex items-center justify-center mb-4">
+                      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </div>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-goldLight font-semibold">Request Prepared Successfully</p>
+                    <h3 class="font-serif text-3xl text-alabaster mt-1">Thank You, <span id="confirm-user-name" class="italic text-goldLight"></span>!</h3>
+                    <p class="text-sm text-alabaster/80 mt-2 max-w-md mx-auto">Your site visit details are ready. Send them directly to our WhatsApp desk for instant confirmation and cab/visit scheduling.</p>
+
+                    <div id="confirm-summary-box" class="mt-5 rounded-xl bg-emeraldSurface/80 border border-gold/25 p-4 text-left text-xs text-alabaster/85 space-y-1.5"></div>
+
+                    <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                      <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs uppercase tracking-[0.15em] shadow-goldGlow hover:brightness-105 transition-all">
+                        Send Directly on WhatsApp &rarr;
+                      </a>
+                      <button type="button" onclick="copyBookingDetails()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-gold/40 text-goldLight text-xs uppercase tracking-wider font-medium hover:bg-emeraldSurface transition-all">
+                        Copy Details
+                      </button>
+                    </div>
+                    <button type="button" onclick="resetVisitForm()" class="mt-5 text-xs text-alabaster/60 hover:text-goldLight underline underline-offset-4">Submit another inquiry</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Direct Contact Cards & Stylized Kolathur Map Card -->
+            <div class="lg:col-span-5 space-y-6 reveal reveal-delay-2">
+              <!-- Call / WhatsApp Card -->
+              <div class="rounded-3xl bg-emerald-blueprint border border-gold/35 p-7 text-alabaster shadow-cardDark">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-goldLight font-semibold">Direct Advisory Desk</p>
+                <h3 class="font-serif text-3xl text-alabaster mt-1">Call or WhatsApp Us</h3>
+                <p class="text-sm text-alabaster/75 mt-1.5">Speak directly with our team for current plot rates, brochures, and site visit timings.</p>
+                <p class="font-serif text-3xl sm:text-4xl text-goldLight font-semibold mt-4 tracking-wide">+91 96000 32372</p>
+                <div class="grid grid-cols-2 gap-3 mt-5">
+                  <a href="tel:+919600032372" class="text-center py-3 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs uppercase tracking-wider hover:brightness-105 transition-all">Call Now</a>
+                  <a href="https://wa.me/919600032372?text=Hello%20Welcome%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20plots%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="text-center py-3 rounded-xl border border-gold/45 bg-emeraldSurface/80 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-emeraldMuted transition-all">WhatsApp</a>
+                </div>
+              </div>
+
+              <!-- Email Card -->
+              <div class="rounded-2xl bg-white/90 border border-emeraldDeep/12 p-6 shadow-luxury flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-goldDim font-semibold">Email Inquiries</p>
+                  <a href="mailto:senthil365365365@gmail.com" class="block font-medium text-base text-emeraldDeep hover:text-goldDim transition-colors truncate mt-1">senthil365365365@gmail.com</a>
+                </div>
+                <a href="mailto:senthil365365365@gmail.com" class="shrink-0 w-11 h-11 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center hover:bg-emeraldSurface transition-colors" aria-label="Send Email">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                </a>
+              </div>
+
+              <!-- Office Address + Stylized Architectural Map Card -->
+              <div class="rounded-3xl bg-white/90 border border-emeraldDeep/12 overflow-hidden shadow-luxury">
+                <!-- Stylized Architectural Street Map SVG for Kolathur, Chennai -->
+                <div class="relative bg-emeraldDeep p-0">
+                  <svg class="w-full h-48 block" viewBox="0 0 460 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized Map of Kolathur, Chennai Office Location">
+                    <rect width="460" height="200" fill="#0B241B"/>
+                    <!-- Street Grid -->
+                    <g stroke="#C8A25A" stroke-opacity="0.16" stroke-width="1">
+                      <line x1="0" y1="40" x2="460" y2="40"/><line x1="0" y1="90" x2="460" y2="90"/><line x1="0" y1="145" x2="460" y2="145"/>
+                      <line x1="75" y1="0" x2="75" y2="200"/><line x1="175" y1="0" x2="175" y2="200"/><line x1="295" y1="0" x2="295" y2="200"/><line x1="390" y1="0" x2="390" y2="200"/>
+                    </g>
+                    <!-- Major Arterial Roads -->
+                    <path d="M-10 155 Q130 120 230 100 T470 55" stroke="#1B4D3B" stroke-width="14"/>
+                    <path d="M-10 155 Q130 120 230 100 T470 55" stroke="#C8A25A" stroke-width="1.4" stroke-dasharray="6 6" stroke-opacity="0.7"/>
+                    <path d="M165 -10 L245 210" stroke="#153E2F" stroke-width="10"/>
+                    <!-- Location Radar Rings -->
+                    <circle cx="230" cy="100" r="44" stroke="#C8A25A" stroke-opacity="0.25" stroke-width="1"/>
+                    <circle cx="230" cy="100" r="24" fill="#C8A25A" fill-opacity="0.14" stroke="#E2C485" stroke-width="1"/>
+                    <!-- Pin Marker -->
+                    <circle cx="230" cy="100" r="7" fill="#E2C485"/>
+                    <circle cx="230" cy="100" r="3" fill="#0B241B"/>
+                    <!-- Labels -->
+                    <rect x="246" y="76" width="166" height="44" rx="8" fill="#071912" fill-opacity="0.9" stroke="#C8A25A" stroke-opacity="0.5"/>
+                    <text x="258" y="94" fill="#E2C485" font-size="9.5" font-family="Plus Jakarta Sans" font-weight="600" letter-spacing="1.2">WELCOME SOLUTIONS</text>
+                    <text x="258" y="110" fill="#F6F3EC" font-size="9" font-family="Plus Jakarta Sans" opacity="0.8">Kolathur, Chennai - 600099</text>
+                  </svg>
+                </div>
+                <div class="p-6">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-goldDim font-semibold">Office Address</p>
+                  <p class="font-serif text-2xl text-emeraldDeep font-medium mt-1">No. 65, Poongavanam Street</p>
+                  <p class="text-sm text-sage mt-0.5">Kolathur, Chennai - 600099, Tamil Nadu</p>
+                  <a href="https://www.google.com/maps/search/?api=1&query=No+65+Poongavanam+Street+Kolathur+Chennai+600099" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-emeraldDeep hover:text-goldDim transition-colors">
+                    <span>Open in Google Maps</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PERSISTENT DARK EMERALD ARCHITECTURAL FOOTER
+       ======================================================================== -->
+  <footer class="relative overflow-hidden bg-emerald-blueprint text-alabaster border-t border-gold/30 pt-16 pb-10">
+    <!-- Subtle Topographic Contour Accent -->
+    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1440 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#C8A25A" stroke-width="0.8">
+        <path d="M-80 350 C260 240, 620 440, 980 310 C1200 230, 1380 350, 1520 290"/>
+        <path d="M-80 430 C280 320, 640 510, 1000 390 C1220 310, 1400 430, 1520 370"/>
+      </g>
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-gold/20">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl border border-gold/45 bg-emeraldSurface flex items-center justify-center font-serif text-xl font-semibold text-goldLight">WS</div>
+            <div>
+              <p class="font-serif text-xl tracking-[0.16em] text-alabaster font-semibold">WELCOME SOLUTIONS</p>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-goldLight/85">Chennai Real Estate</p>
+            </div>
+          </div>
+          <p class="text-sm text-alabaster/75 leading-relaxed mt-3">
+            Your trusted partner in finding the perfect property and securing your future through smart real estate investments across Chennai and surrounding growth locations.
+          </p>
+          <p class="font-serif text-lg italic text-goldLight mt-4">
+            WELCOME SOLUTIONS – Your Trust. Your Property. Your Future.
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="lg:col-span-2">
+          <h4 class="text-xs uppercase tracking-[0.22em] text-goldLight font-semibold mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-alabaster/75">
+            <li><button onclick="navigateTo('home')" class="hover:text-goldLight transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('properties')" class="hover:text-goldLight transition-colors">Properties</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-goldLight transition-colors">Services</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-goldLight transition-colors">About Us</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-goldLight transition-colors">Contact &amp; Site Visit</button></li>
+          </ul>
+        </div>
+
+        <!-- All 7 Services Quick List -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs uppercase tracking-[0.22em] text-goldLight font-semibold mb-4">Our Services</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-alabaster/75">
+            <li><button onclick="navigateTo('services')" class="hover:text-goldLight transition-colors text-left">Residential Plots &amp; House Sites</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-goldLight transition-colors text-left">Premium Real Estate Investments</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-goldLight transition-colors text-left">Affordable Property Opportunities</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-goldLight transition-colors text-left">Bank Loan Assistance</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-goldLight transition-colors text-left">Free Site Visits</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-goldLight transition-colors text-left">Property Buying &amp; Investment Guidance</button></li>
+            <li><button onclick="navigateTo('properties')" class="hover:text-goldLight transition-colors text-left">Prime Locations &amp; Emerging Growth Areas</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs uppercase tracking-[0.22em] text-goldLight font-semibold mb-4">Contact Details</h4>
+          <div class="space-y-3.5 text-sm text-alabaster/80">
+            <p class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              <span>No. 65, Poongavanam Street, Kolathur, Chennai - 600099</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <a href="tel:+919600032372" class="text-goldLight hover:underline">+91 96000 32372</a>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              <a href="mailto:senthil365365365@gmail.com" class="hover:text-goldLight break-all">senthil365365365@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
+        <p>&copy; <span id="footer-year">2026</span> WELCOME SOLUTIONS. All Rights Reserved.</p>
+        <p class="tracking-wider uppercase text-[11px] text-goldLight/75">Property Sale &bull; Chennai &amp; Growth Corridors</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROPERTY DETAILS DOSSIER MODAL (Custom, Non-Alert Interactive Modal)
+       ======================================================================== -->
+  <div id="property-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+    <div onclick="closePropertyModal()" class="absolute inset-0 bg-emeraldDark/80 backdrop-blur-md"></div>
+    <div id="property-modal-content" class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-alabaster border border-gold/45 shadow-cardDark"></div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION BANNER
+       ======================================================================== -->
+  <div id="toast-banner" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[95] hidden px-5 py-3 rounded-xl bg-emeraldDeep border border-gold/50 text-goldLight text-xs font-semibold tracking-wider shadow-cardDark"></div>
+
+  <!-- ========================================================================
+       PERSISTENT FLOATING WHATSAPP FAB & SCROLL-TO-TOP PROGRESS BUTTON
+       ======================================================================== -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Scroll-to-Top Circular Progress Button -->
+    <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="opacity-0 pointer-events-none translate-y-3 transition-all duration-300 relative w-11 h-11 rounded-full bg-emeraldDeep/90 border border-gold/40 text-goldLight flex items-center justify-center shadow-cardDark hover:bg-emeraldSurface" aria-label="Scroll to Top">
+      <svg class="absolute inset-0 w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(200,162,90,0.2)" stroke-width="2" />
+        <circle id="scroll-progress-ring" cx="22" cy="22" r="19" fill="none" stroke="#E2C485" stroke-width="2" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round" />
+      </svg>
+      <svg class="w-4 h-4 relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <!-- WhatsApp Floating Action Button with Pulse Ring -->
+    <a href="https://wa.me/919600032372?text=Hello%20Welcome%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20residential%20plots%20and%20land%20opportunities%20in%20Chennai." target="_blank" rel="noopener noreferrer" class="group relative flex items-center gap-2.5" aria-label="Chat on WhatsApp with Welcome Solutions">
+      <span class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-emeraldDeep/95 border border-gold/40 text-goldLight text-xs font-semibold tracking-wider shadow-cardDark opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+        Chat on WhatsApp
+      </span>
+      <span class="relative flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-emeraldSurface to-emeraldDeep border-2 border-gold shadow-goldGlow text-goldLight hover:scale-105 transition-transform">
+        <span class="absolute inset-0 rounded-full border-2 border-gold animate-pulse-ring"></span>
+        <svg class="w-7 h-7 relative z-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.766.462 3.49 1.339 5.01L2 22l5.107-1.339a9.975 9.975 0 004.924 1.298h.004c5.524 0 10.018-4.494 10.018-10.019C22.053 6.494 17.555 2 12.031 2zm5.828 14.229c-.245.69-1.43 1.318-1.976 1.4-.504.075-1.158.107-1.87-.12-.43-.137-.983-.32-1.693-.627-2.98-1.287-4.926-4.294-5.075-4.492-.149-.198-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.67.512.248.595.842 2.056.916 2.205.074.149.124.322.025.52-.099.198-.149.322-.297.496-.149.173-.312.387-.446.52-.149.149-.304.31-.13.608.173.298.771 1.273 1.656 2.062 1.137 1.014 2.096 1.328 2.393 1.477.298.149.471.124.644-.074.173-.198.743-.867.941-1.165.198-.298.396-.248.669-.149.272.099 1.734.818 2.031.967.298.149.496.223.57.347.074.124.074.718-.171 1.408z"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION ARCHITECTURE
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. STRUCTURED DATA: PROPERTIES, SERVICES & CHENNAI CORRIDORS
+     * =========================================================================
+     */
+    const PROPERTIES_DATA = [
+      {
+        id: 'kolathur-enclave',
+        title: 'Kolathur Prime Residential Enclave',
+        location: 'Kolathur, North Chennai',
+        category: 'Residential Plots',
+        approval: 'CMDA Approved',
+        plotSize: '800 – 1,800 sq.ft.',
+        budgetTag: 'above35',
+        priceGuide: 'Prime Residential Tier',
+        loanEligible: 'Up to 80% Bank Loan Eligible',
+        accentHue: '#E2C485',
+        patternSeed: 1,
+        highlights: ['Ready-to-Build House Sites', '30 ft Blacktop Roads', 'Established Family Locality'],
+        description: 'Well-connected residential house sites in the heart of Kolathur with schools, supermarkets, hospitals, and Inner Ring Road connectivity within minutes.'
+      },
+      {
+        id: 'madhavaram-metro',
+        title: 'Madhavaram Metro Corridor Plots',
+        location: 'Madhavaram, Chennai',
+        category: 'Prime Growth Corridors',
+        approval: 'CMDA Approved',
+        plotSize: '900 – 2,000 sq.ft.',
+        budgetTag: '18to35',
+        priceGuide: 'High-Growth Tier',
+        loanEligible: 'Leading Bank Loan Support',
+        accentHue: '#C8A25A',
+        patternSeed: 2,
+        highlights: ['Near Upcoming Metro Phase-2', 'Sweet Groundwater Table', 'Clear Title & Gated Feel'],
+        description: 'Strategically positioned residential & investment plots benefiting directly from Chennai Metro Phase-2 expansion and rapid North Chennai urban transformation.'
+      },
+      {
+        id: 'redhills-affordable',
+        title: 'Red Hills Affordable Villa Plots',
+        location: 'Red Hills, North Chennai',
+        category: 'Affordable Plots',
+        approval: 'DTCP Approved',
+        plotSize: '600 – 1,200 sq.ft.',
+        budgetTag: 'under18',
+        priceGuide: 'Budget-Friendly Tier',
+        loanEligible: 'Easy EMI & Loan Assistance',
+        accentHue: '#D5B572',
+        patternSeed: 3,
+        highlights: ['Ideal First-Time Land Buy', 'Outer Ring Road Access', 'Peaceful Green Surroundings'],
+        description: 'Smartly priced villa plots designed for young families and budget-conscious investors looking for secure, legally approved land near the Chennai Outer Ring Road.'
+      },
+      {
+        id: 'oragadam-growth',
+        title: 'Oragadam Industrial Growth Land',
+        location: 'Oragadam, West Chennai',
+        category: 'Investment Land',
+        approval: 'DTCP Approved',
+        plotSize: '1,200 – 2,400 sq.ft.',
+        budgetTag: 'under18',
+        priceGuide: 'Investor Value Tier',
+        loanEligible: 'Bank Loan Assistance Available',
+        accentHue: '#E2C485',
+        patternSeed: 4,
+        highlights: ['Automobile & Industrial Hub', 'Strong Rental & Resale Demand', 'Wide Layout Roads'],
+        description: 'High-appreciation investment plots situated near Chennai\'s premier manufacturing and SIPCOT industrial corridor, ideal for medium-to-long-term wealth creation.'
+      },
+      {
+        id: 'omr-kelambakkam',
+        title: 'OMR–Kelambakkam Investment Plots',
+        location: 'OMR – Kelambakkam, South Chennai',
+        category: 'Prime Growth Corridors',
+        approval: 'DTCP Approved',
+        plotSize: '1,000 – 2,200 sq.ft.',
+        budgetTag: '18to35',
+        priceGuide: 'IT Corridor Tier',
+        loanEligible: 'Up to 80% Bank Loan Eligible',
+        accentHue: '#C8A25A',
+        patternSeed: 5,
+        highlights: ['Close to Siruseri IT Park', 'Top Colleges & Hospitals', 'Rapid Infrastructure Growth'],
+        description: 'Curated plots along Chennai\'s vibrant IT expressway corridor offering both immediate villa construction potential and compelling capital appreciation.'
+      },
+      {
+        id: 'guduvanchery-meadows',
+        title: 'Guduvanchery Green Meadows',
+        location: 'Guduvanchery, GST Road',
+        category: 'Affordable Plots',
+        approval: 'CMDA Approved',
+        plotSize: '850 – 1,600 sq.ft.',
+        budgetTag: '18to35',
+        priceGuide: 'Balanced Family Tier',
+        loanEligible: 'Leading Bank Loan Support',
+        accentHue: '#D9BA7C',
+        patternSeed: 6,
+        highlights: ['Kilambakkam Bus Terminus Hub', 'GST Highway & Suburban Rail', 'Immediate Construction Ready'],
+        description: 'Serene, ready-to-construct residential plots enjoying effortless access to the Kilambakkam Moffusil Bus Terminus, GST Road, and South Chennai employment hubs.'
+      }
+    ];
+
+    const SERVICES_DATA = [
+      {
+        num: '01',
+        title: 'Residential Plots & House Sites',
+        tag: 'Homebuilding',
+        summary: 'Carefully verified residential plots and ready-to-construct house sites across established and developing Chennai neighborhoods.',
+        bullets: ['Clear road frontage & layout demarcation', 'Vetted residential neighborhoods for families', 'Multiple plot sizes suited to custom villas'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5M9 20v-6h6v6"/>'
+      },
+      {
+        num: '02',
+        title: 'Premium Real Estate Investments',
+        tag: 'Wealth Creation',
+        summary: 'Strategic high-value land opportunities selected for strong appreciation potential and long-term asset security.',
+        bullets: ['Growth corridor research & micro-market insight', 'High resale liquidity potential', 'Portfolio guidance for long-term investors'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>'
+      },
+      {
+        num: '03',
+        title: 'Affordable Property Opportunities',
+        tag: 'Smart Entry',
+        summary: 'Accessible, fairly priced land and plot deals enabling first-time buyers and young families to own land with confidence.',
+        bullets: ['Attractive entry pricing across emerging zones', 'Flexible plot dimensions for every budget', 'Transparent cost breakdown with no surprises'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33"/>'
+      },
+      {
+        num: '04',
+        title: 'Bank Loan Assistance',
+        tag: 'Financing Support',
+        summary: 'Dedicated guidance to simplify plot loans, documentation checks, and bank coordination from application to disbursement.',
+        bullets: ['Support with leading nationalized & private banks', 'Document checklist & eligibility review', 'Faster processing with clear approval papers'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/>'
+      },
+      {
+        num: '05',
+        title: 'Free Site Visits',
+        tag: 'Complimentary Tour',
+        summary: 'Experience every shortlisted location firsthand with zero-obligation, advisor-guided site visits at your convenience.',
+        bullets: ['Personalized inspection of plots & surroundings', 'Verify roads, water & neighborhood livability', 'Available on weekdays and weekends'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>'
+      },
+      {
+        num: '06',
+        title: 'Property Buying & Investment Guidance',
+        tag: 'Advisory',
+        summary: 'Honest, step-by-step advisory covering location selection, fair valuation, documentation clarity, and registration support.',
+        bullets: ['One-on-one consultation tailored to your goals', 'Objective comparison of Chennai micro-markets', 'Complete handholding until safe registration'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>'
+      },
+      {
+        num: '07',
+        title: 'Prime Locations & Emerging Growth Areas',
+        tag: 'Location Mastery',
+        summary: 'Curated access to Chennai\'s most desirable established localities alongside high-upside future growth corridors.',
+        bullets: ['Kolathur, Madhavaram, Red Hills & Avadi', 'Oragadam, Sriperumbudur & Thiruvallur', 'OMR, Kelambakkam & Guduvanchery'],
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582"/>'
+      }
+    ];
+
+    const CHENNAI_ZONES = {
+      north: {
+        name: 'North Chennai Growth Belt',
+        areas: ['Kolathur', 'Madhavaram', 'Red Hills', 'Puzhal'],
+        headline: 'Metro Expansion & Established Residential Demand',
+        summary: 'Anchored by Kolathur and Madhavaram, North Chennai is experiencing landmark transit upgrades including Metro Phase-2 corridors, Outer Ring Road access, and expanding commercial hubs—making it ideal for both immediate house construction and steady appreciation.',
+        suitability: 'Immediate Home Construction & Metro-Driven Growth',
+        drivers: ['Chennai Metro Phase-2 connectivity', 'Inner & Outer Ring Road seamless transit', 'Established schools, markets & community infrastructure']
+      },
+      west: {
+        name: 'West Chennai Industrial & Residential Belt',
+        areas: ['Oragadam', 'Sriperumbudur', 'Avadi', 'Thiruvallur'],
+        headline: 'Manufacturing Powerhouse & High-Value Land Corridors',
+        summary: 'Chennai\'s western belt hosts global automotive, electronics, and logistics hubs alongside rapidly expanding residential suburbs. Investors favor this zone for affordable entry prices and multi-year capital growth.',
+        suitability: 'Smart Land Investment & Budget-Friendly Villa Plots',
+        drivers: ['Oragadam & Sriperumbudur SIPCOT industrial corridors', 'Chennai–Bengaluru Expressway & suburban rail links', 'High long-term appreciation at accessible plot pricing']
+      },
+      south: {
+        name: 'South Chennai IT & Transit Corridor',
+        areas: ['OMR', 'Kelambakkam', 'Guduvanchery', 'GST Road'],
+        headline: 'IT Expressway Vibrancy & Kilambakkam Transit Gateway',
+        summary: 'Connecting IT parks along OMR with the major Kilambakkam transit hub on GST Road, South Chennai continues to attract tech professionals, families, and forward-looking land investors seeking strong resale demand.',
+        suitability: 'IT Professional Homes & High-Liquidity Investment Plots',
+        drivers: ['Proximity to Siruseri IT Park & educational institutions', 'Kilambakkam Bus Terminus & GST highway expansion', 'Strong year-round end-user & villa plot demand']
+      }
+    };
+
+    // State variables
+    let currentPage = 'home';
+    let currentPropCategory = 'All';
+    let lastFormattedBookingText = '';
+    let revealObserver = null;
+
+    /**
+     * =========================================================================
+     * 2. BESPOKE SVG ARCHITECTURAL PLOT ARTWORK GENERATOR (Zero Broken Images)
+     * =========================================================================
+     */
+    function generatePlotArtworkSVG(prop) {
+      const seed = prop.patternSeed || 1;
+      const accent = prop.accentHue || '#E2C485';
+      // Slight geometry variations per property so each card feels bespoke
+      const shiftX = (seed % 3) * 14 - 14;
+      const shiftY = (seed % 2) * 10 - 5;
+
+      return `
+        <svg class="w-full h-52 block transition-transform duration-700 group-hover:scale-105" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${prop.title} Architectural Layout">
+          <defs>
+            <linearGradient id="bg-${prop.id}" x1="0" y1="0" x2="420" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#113327"/>
+              <stop offset="100%" stop-color="#071912"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="220" fill="url(#bg-${prop.id})"/>
+          <!-- Blueprint Hairlines -->
+          <g stroke="${accent}" stroke-opacity="0.12" stroke-width="0.8">
+            <line x1="0" y1="55" x2="420" y2="55"/><line x1="0" y1="110" x2="420" y2="110"/><line x1="0" y1="165" x2="420" y2="165"/>
+            <line x1="70" y1="0" x2="70" y2="220"/><line x1="140" y1="0" x2="140" y2="220"/><line x1="210" y1="0" x2="210" y2="220"/><line x1="280" y1="0" x2="280" y2="220"/><line x1="350" y1="0" x2="350" y2="220"/>
+          </g>
+          <!-- Topographic Contour Curves -->
+          <path d="M-20 ${170 + shiftY} C100 ${120 - shiftY}, 220 ${200 + shiftY}, 440 ${130 - shiftY}" stroke="${accent}" stroke-opacity="0.22" stroke-width="1"/>
+          <path d="M-20 ${195 + shiftY} C120 ${145 - shiftY}, 240 ${225 + shiftY}, 440 ${155 - shiftY}" stroke="${accent}" stroke-opacity="0.14" stroke-width="1"/>
+          <!-- Isometric Plot Subdivision Layout -->
+          <g transform="translate(${210 + shiftX}, ${122 + shiftY})">
+            <polygon points="0,-68 130,-10 0,52 -130,-10" fill="#133A2C" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.6"/>
+            <!-- Internal Road -->
+            <polygon points="-64,-40 66,22 48,31 -82,-31" fill="#071912" stroke="${accent}" stroke-width="0.7" stroke-opacity="0.4"/>
+            <!-- Highlighted Corner Plots -->
+            <polygon points="-108,-10 -66,-30 -36,-16 -78,4" fill="${accent}" fill-opacity="0.26" stroke="${accent}" stroke-width="1.2"/>
+            <polygon points="-12,-48 28,-66 64,-50 24,-32" fill="${accent}" fill-opacity="0.34" stroke="${accent}" stroke-width="1.5"/>
+            <polygon points="28,-28 68,-46 104,-30 64,-12" fill="#1B4F3C" stroke="${accent}" stroke-width="1"/>
+            <polygon points="-32,20 8,2 44,18 4,36" fill="#205C46" stroke="${accent}" stroke-width="1"/>
+            <!-- Subtle Pine / Tree Canopy Dots -->
+            <circle cx="4" cy="18" r="6" fill="#2E7D5E" stroke="${accent}" stroke-width="0.8"/>
+            <circle cx="-10" cy="20" r="4" fill="#256A4F"/>
+          </g>
+          <!-- Mini Compass -->
+          <g transform="translate(380, 38)" stroke="${accent}" stroke-width="0.9">
+            <circle cx="0" cy="0" r="14" stroke-opacity="0.45"/>
+            <path d="M0 -11 L2.5 -2.5 L11 0 L2.5 2.5 L0 11 L-2.5 2.5 L-11 0 L-2.5 -2.5 Z" fill="${accent}" fill-opacity="0.35"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 3. RENDERERS: PROPERTY CARDS, SERVICES CARDS & CORRIDOR EXPLORER
+     * =========================================================================
+     */
+    function buildPropertyCardHTML(prop, index) {
+      const waMsg = encodeURIComponent(`Hello Welcome Solutions, I am interested in "${prop.title}" (${prop.location}, ${prop.plotSize}). Please share current availability and pricing.`);
+      const delayClass = index % 3 === 1 ? 'reveal-delay-1' : (index % 3 === 2 ? 'reveal-delay-2' : '');
+
+      return `
+        <article class="group luxury-card rounded-3xl bg-white/90 border border-emeraldDeep/12 overflow-hidden flex flex-col justify-between reveal ${delayClass}">
+          <div>
+            <!-- Bespoke Architectural Layout Visual -->
+            <div class="relative overflow-hidden bg-emeraldDark">
+              ${generatePlotArtworkSVG(prop)}
+              <!-- Badges Overlay -->
+              <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-emeraldDeep/90 backdrop-blur-md border border-gold/45 text-goldLight text-[10px] font-semibold uppercase tracking-widest">${prop.approval}</span>
+                <span class="px-3 py-1 rounded-full bg-alabaster/90 text-emeraldDeep text-[10px] font-semibold uppercase tracking-wider">${prop.category}</span>
+              </div>
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] text-alabaster/90">
+                <span class="px-2.5 py-1 rounded-lg bg-emeraldDark/85 border border-gold/25 font-medium">${prop.plotSize}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-gold/90 text-emeraldDeep font-semibold">${prop.priceGuide}</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-goldDim font-semibold flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                <span>${prop.location}</span>
+              </p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold mt-1.5 leading-snug">${prop.title}</h3>
+              <p class="text-xs sm:text-sm text-sage mt-2 leading-relaxed">${prop.description}</p>
+
+              <!-- Highlights -->
+              <ul class="mt-4 pt-4 border-t border-emeraldDeep/10 space-y-1.5">
+                ${prop.highlights.map(h => `
+                  <li class="flex items-center gap-2 text-xs text-ink/85">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+                    <span>${h}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="px-6 pb-6 pt-1 grid grid-cols-2 gap-2.5">
+            <button onclick="openPropertyModal('${prop.id}')" class="py-2.5 px-3 rounded-xl border border-emeraldDeep/20 text-emeraldDeep hover:bg-emeraldDeep hover:text-goldLight text-xs font-semibold uppercase tracking-wider transition-all">
+              View Details
+            </button>
+            <a href="https://wa.me/919600032372?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emeraldDeep text-goldLight hover:bg-emeraldSurface text-center text-xs font-semibold uppercase tracking-wider transition-all">
+              WhatsApp
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeFeaturedProperties() {
+      const container = document.getElementById('home-featured-properties');
+      if (!container) return;
+      const featured = PROPERTIES_DATA.slice(0, 3);
+      container.innerHTML = featured.map((p, i) => buildPropertyCardHTML(p, i)).join('');
+    }
+
+    function setPropertyCategory(cat) {
+      currentPropCategory = cat;
+      document.querySelectorAll('.prop-cat-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? 'prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-emeraldDeep text-goldLight transition-all shadow-sm'
+          : 'prop-cat-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold bg-limestone text-emeraldDeep hover:bg-emeraldDeep/10 transition-all';
+      });
+      renderPropertiesGrid();
+    }
+
+    function resetPropertyFilters() {
+      document.getElementById('budget-filter').value = 'all';
+      setPropertyCategory('All');
+    }
+
+    function renderPropertiesGrid() {
+      const grid = document.getElementById('properties-grid');
+      const empty = document.getElementById('properties-empty');
+      if (!grid) return;
+
+      const budget = document.getElementById('budget-filter')?.value || 'all';
+      const filtered = PROPERTIES_DATA.filter(prop => {
+        const matchCat = currentPropCategory === 'All' || prop.category === currentPropCategory;
+        const matchBudget = budget === 'all' || prop.budgetTag === budget;
+        return matchCat && matchBudget;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map((p, i) => buildPropertyCardHTML(p, i)).join('');
+        initScrollReveal();
+      }
+    }
+
+    function renderAllServices() {
+      const container = document.getElementById('all-services-grid');
+      if (!container) return;
+      container.innerHTML = SERVICES_DATA.map((svc, idx) => {
+        const spanClass = idx === 6 ? 'md:col-span-2 lg:col-span-3 bg-emerald-blueprint text-alabaster border-gold/40' : 'bg-white/90 text-ink border-emeraldDeep/12';
+        const titleColor = idx === 6 ? 'text-alabaster' : 'text-emeraldDeep';
+        const textColor = idx === 6 ? 'text-alabaster/75' : 'text-sage';
+        const iconBg = idx === 6 ? 'bg-gold/15 border border-gold/40 text-goldLight' : 'bg-emeraldDeep/8 text-emeraldDeep';
+        const btnClass = idx === 6
+          ? 'bg-gradient-to-r from-gold to-goldLight text-emeraldDeep hover:brightness-105'
+          : 'bg-emeraldDeep text-goldLight hover:bg-emeraldSurface';
+
+        return `
+          <div class="luxury-card rounded-3xl border p-7 flex flex-col justify-between reveal ${spanClass}">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="p-3 rounded-2xl ${iconBg}">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">${svc.icon}</svg>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10px] uppercase tracking-[0.22em] ${idx === 6 ? 'text-goldLight' : 'text-goldDim'} font-semibold">${svc.tag}</span>
+                  <span class="font-serif text-xl ${idx === 6 ? 'text-gold/50' : 'text-emeraldDeep/30'} font-semibold">${svc.num}</span>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium ${titleColor}">${svc.title}</h3>
+              <p class="text-sm mt-2.5 leading-relaxed ${textColor}">${svc.summary}</p>
+              <ul class="mt-5 space-y-2 ${idx === 6 ? 'grid sm:grid-cols-3 gap-3 space-y-0' : ''}">
+                ${svc.bullets.map(b => `
+                  <li class="flex items-start gap-2 text-xs ${idx === 6 ? 'text-alabaster/85' : 'text-ink/85'}">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                    <span>${b}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t ${idx === 6 ? 'border-gold/25' : 'border-emeraldDeep/10'} flex items-center justify-between gap-3">
+              <button onclick="inquireService('${svc.title.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-xl text-xs uppercase tracking-[0.14em] font-semibold transition-all ${btnClass}">
+                Inquire About This Service
+              </button>
+              <a href="tel:+919600032372" class="text-xs font-semibold ${idx === 6 ? 'text-goldLight' : 'text-emeraldDeep'} hover:underline">Call Advisor</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectZone(zoneKey) {
+      const zone = CHENNAI_ZONES[zoneKey];
+      if (!zone) return;
+
+      document.querySelectorAll('.zone-chip').forEach(btn => {
+        const active = btn.dataset.zone === zoneKey;
+        btn.className = active
+          ? 'zone-chip px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold bg-emeraldDeep text-goldLight transition-all shadow-sm'
+          : 'zone-chip px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest font-semibold bg-alabaster text-emeraldDeep border border-emeraldDeep/15 hover:border-gold transition-all';
+      });
+
+      const card = document.getElementById('corridor-explorer-card');
+      if (!card) return;
+      card.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${zone.areas.map(a => `<span class="px-3 py-1 rounded-full bg-emeraldDeep/8 border border-emeraldDeep/15 text-emeraldDeep text-xs font-semibold">${a}</span>`).join('')}
+            </div>
+            <p class="text-xs uppercase tracking-[0.22em] text-goldDim font-semibold">${zone.name}</p>
+            <h3 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-medium mt-1">${zone.headline}</h3>
+            <p class="text-sm sm:text-base text-sage leading-relaxed mt-3">${zone.summary}</p>
+            <div class="mt-6 pt-5 border-t border-emeraldDeep/10">
+              <p class="text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-3">Key Growth Drivers</p>
+              <ul class="space-y-2">
+                ${zone.drivers.map(d => `<li class="flex items-center gap-2.5 text-sm text-ink/85"><span class="w-2 h-2 rounded-full bg-gold shrink-0"></span><span>${d}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-emerald-blueprint border border-gold/35 p-6 text-alabaster">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-goldLight font-semibold">Best Suited For</p>
+              <p class="font-serif text-2xl text-alabaster mt-1">${zone.suitability}</p>
+              <div class="my-5 h-[1px] bg-gradient-to-r from-gold/50 to-transparent"></div>
+              <p class="text-xs text-alabaster/75 leading-relaxed mb-5">Want to inspect current approved plots in ${zone.areas.join(', ')}? Book a free guided tour with our Kolathur desk.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="navigateTo('properties')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs uppercase tracking-wider">Browse Plots</button>
+                <button onclick="navigateTo('contact')" class="px-4 py-2.5 rounded-xl border border-gold/45 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-emeraldSurface">Free Site Visit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 4. PROPERTY DETAILS MODAL
+     * =========================================================================
+     */
+    function openPropertyModal(propId) {
+      const prop = PROPERTIES_DATA.find(p => p.id === propId);
+      if (!prop) return;
+
+      const waMsg = encodeURIComponent(`Hello Welcome Solutions, I viewed "${prop.title}" (${prop.location}) on your website and would like current plot pricing & a Free Site Visit.`);
+      const modal = document.getElementById('property-modal');
+      const content = document.getElementById('property-modal-content');
+
+      content.innerHTML = `
+        <div class="relative">
+          <div class="relative bg-emeraldDark">
+            ${generatePlotArtworkSVG(prop)}
+            <button onclick="closePropertyModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-emeraldDeep/90 border border-gold/45 text-goldLight flex items-center justify-center hover:bg-gold hover:text-emeraldDeep transition-colors" aria-label="Close Details">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="absolute bottom-4 left-6 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-emeraldDeep/90 border border-gold/50 text-goldLight text-[11px] font-semibold uppercase tracking-widest">${prop.approval}</span>
+              <span class="px-3 py-1 rounded-full bg-gold text-emeraldDeep text-[11px] font-semibold uppercase tracking-wider">${prop.category}</span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <p class="text-xs uppercase tracking-[0.2em] text-goldDim font-semibold">${prop.location}</p>
+            <h3 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-semibold mt-1">${prop.title}</h3>
+            <p class="text-sm text-sage leading-relaxed mt-3">${prop.description}</p>
+
+            <div class="grid sm:grid-cols-3 gap-3 my-6">
+              <div class="p-3.5 rounded-2xl bg-limestone border border-emeraldDeep/10">
+                <p class="text-[10px] uppercase tracking-wider text-sage font-semibold">Plot Size Range</p>
+                <p class="font-serif text-xl text-emeraldDeep font-semibold mt-0.5">${prop.plotSize}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-limestone border border-emeraldDeep/10">
+                <p class="text-[10px] uppercase tracking-wider text-sage font-semibold">Category Tier</p>
+                <p class="font-serif text-xl text-emeraldDeep font-semibold mt-0.5">${prop.priceGuide}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-limestone border border-emeraldDeep/10">
+                <p class="text-[10px] uppercase tracking-wider text-sage font-semibold">Financing</p>
+                <p class="font-serif text-xl text-emeraldDeep font-semibold mt-0.5">Loan Assisted</p>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <p class="text-xs uppercase tracking-widest text-emeraldDeep font-semibold mb-2.5">Key Highlights</p>
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${prop.highlights.map(h => `<div class="flex items-center gap-2 text-sm text-ink/85"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>${h}</span></div>`).join('')}
+                <div class="flex items-center gap-2 text-sm text-ink/85"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>${prop.loanEligible}</span></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-5 border-t border-emeraldDeep/10">
+              <a href="https://wa.me/919600032372?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-emeraldDeep text-goldLight hover:bg-emeraldSurface text-xs font-semibold uppercase tracking-[0.15em] transition-all">
+                Enquire on WhatsApp
+              </a>
+              <button onclick="closePropertyModal(); bookVisitForProperty('${prop.title.replace(/'/g, "\\'")}');" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold to-goldLight text-emeraldDeep font-semibold text-xs uppercase tracking-[0.15em] hover:brightness-105 transition-all">
+                Book Free Site Visit
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePropertyModal() {
+      const modal = document.getElementById('property-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function bookVisitForProperty(title) {
+      navigateTo('contact');
+      setTimeout(() => {
+        const notes = document.getElementById('visit-notes');
+        if (notes) notes.value = `Interested in a Free Site Visit for: ${title}`;
+      }, 450);
+    }
+
+    function inquireService(serviceName) {
+      navigateTo('contact');
+      setTimeout(() => {
+        const notes = document.getElementById('visit-notes');
+        if (notes) notes.value = `I would like guidance regarding: ${serviceName}.`;
+      }, 450);
+    }
+
+    function requestLoanAssistance() {
+      const price = document.getElementById('calc-price')?.value || 25;
+      const down = document.getElementById('calc-down')?.value || 20;
+      const tenure = document.getElementById('calc-tenure')?.value || 15;
+      navigateTo('contact');
+      setTimeout(() => {
+        const typeEl = document.getElementById('visit-type');
+        const notes = document.getElementById('visit-notes');
+        if (typeEl) typeEl.value = 'Bank Loan & Buying Guidance';
+        if (notes) notes.value = `Bank Loan Assistance request: Plot Value ~₹${price} Lakhs, Down Payment ${down}%, Tenure ${tenure} Years.`;
+      }, 450);
+    }
+
+    /**
+     * =========================================================================
+     * 5. PLOT LOAN EMI & 5-YEAR LAND APPRECIATION CALCULATOR
+     * =========================================================================
+     */
+    function updateCalculator() {
+      try {
+        const priceLakhs = parseFloat(document.getElementById('calc-price').value);
+        const downPct = parseFloat(document.getElementById('calc-down').value);
+        const tenureYears = parseFloat(document.getElementById('calc-tenure').value);
+        const annualRate = parseFloat(document.getElementById('calc-rate').value);
+        const growthRate = parseFloat(document.getElementById('calc-growth').value);
+
+        const totalINR = priceLakhs * 100000;
+        const downINR = totalINR * (downPct / 100);
+        const loanINR = totalINR - downINR;
+        const monthlyRate = annualRate / 12 / 100;
+        const months = tenureYears * 12;
+
+        const emi = (loanINR * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+        const totalPayable = emi * months;
+        const totalInterestLakhs = (totalPayable - loanINR) / 100000;
+
+        // 5-year compound appreciation
+        const futureValLakhs = priceLakhs * Math.pow(1 + growthRate / 100, 5);
+        const gainLakhs = futureValLakhs - priceLakhs;
+        const todayBarPct = Math.max(18, Math.min(92, (priceLakhs / futureValLakhs) * 100));
+
+        // Update DOM
+        document.getElementById('calc-price-display').textContent = `₹${priceLakhs} Lakhs`;
+        document.getElementById('calc-down-display').textContent = `${downPct}% (₹${(downINR / 100000).toFixed(1)} L)`;
+        document.getElementById('calc-tenure-display').textContent = `${tenureYears} Years`;
+        document.getElementById('calc-rate-display').textContent = `${annualRate.toFixed(1)}% p.a.`;
+        document.getElementById('calc-growth-display').textContent = `${growthRate}% / yr`;
+
+        document.getElementById('calc-emi-output').innerHTML = `₹${Math.round(emi).toLocaleString('en-IN')}<span class="text-lg font-sans font-normal text-sage"> / mo</span>`;
+        document.getElementById('calc-loan-amt').textContent = `₹${(loanINR / 100000).toFixed(1)} L`;
+        document.getElementById('calc-total-interest').textContent = `₹${totalInterestLakhs.toFixed(1)} L`;
+        document.getElementById('calc-future-val').textContent = `₹${futureValLakhs.toFixed(1)} Lakhs`;
+        document.getElementById('calc-gain-badge').textContent = `+₹${gainLakhs.toFixed(1)} L Est. Gain`;
+        document.getElementById('bar-today-label').textContent = `₹${priceLakhs.toFixed(1)} L`;
+        document.getElementById('bar-future-label').textContent = `₹${futureValLakhs.toFixed(1)} L`;
+        document.getElementById('bar-today').style.width = `${todayBarPct}%`;
+      } catch (err) {
+        console.error('Calculator update error:', err);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. INTERACTIVE FREE SITE VISIT FORM + WHATSAPP FORMATTER & COPY
+     * =========================================================================
+     */
+    function handleSiteVisitSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('visit-name').value.trim();
+      const phone = document.getElementById('visit-phone').value.trim();
+      const propType = document.getElementById('visit-type').value;
+      const location = document.getElementById('visit-location').value;
+      const visitDate = document.getElementById('visit-date').value || 'Flexible / Next Available';
+      const notes = document.getElementById('visit-notes').value.trim() || 'None specified';
+      const errBox = document.getElementById('form-error');
+
+      // Client-side validation (no alert())
+      if (name.length < 2) {
+        errBox.textContent = 'Please enter your full name so our advisor can address you properly.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const digitsOnly = phone.replace(/\D/g, '');
+      if (digitsOnly.length < 10) {
+        errBox.textContent = 'Please enter a valid 10-digit phone or WhatsApp number.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      lastFormattedBookingText =
+        `Hello Welcome Solutions! I would like to book a Free Site Visit.\n\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Property Type: ${propType}\n` +
+        `Preferred Location: ${location}\n` +
+        `Preferred Visit Date: ${visitDate}\n` +
+        `Notes: ${notes}`;
+
+      const waUrl = `https://wa.me/919600032372?text=${encodeURIComponent(lastFormattedBookingText)}`;
+
+      document.getElementById('confirm-user-name').textContent = name;
+      document.getElementById('confirm-summary-box').innerHTML = `
+        <p><strong class="text-goldLight">Phone:</strong> ${phone}</p>
+        <p><strong class="text-goldLight">Property Type:</strong> ${propType}</p>
+        <p><strong class="text-goldLight">Location:</strong> ${location}</p>
+        <p><strong class="text-goldLight">Preferred Date:</strong> ${visitDate}</p>
+      `;
+      document.getElementById('confirm-whatsapp-btn').href = waUrl;
+
+      document.getElementById('site-visit-form').classList.add('hidden');
+      document.getElementById('form-confirmation').classList.remove('hidden');
+      showToast('Site visit request prepared! Tap WhatsApp to send instantly.');
+    }
+
+    function resetVisitForm() {
+      document.getElementById('site-visit-form').reset();
+      document.getElementById('site-visit-form').classList.remove('hidden');
+      document.getElementById('form-confirmation').classList.add('hidden');
+    }
+
+    function copyBookingDetails() {
+      if (!lastFormattedBookingText) return;
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = lastFormattedBookingText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Booking details copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically — please use WhatsApp button.');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    /**
+     * =========================================================================
+     * 7. MULTI-PAGE SPA NAVIGATION WITH ARCHITECTURAL VEIL TRANSITION
+     * =========================================================================
+     */
+    const PAGE_LABELS = {
+      home: 'Welcome Solutions',
+      properties: 'Chennai Properties',
+      services: 'Our Services',
+      about: 'About Us',
+      contact: 'Contact & Free Visit'
+    };
+
+    function navigateTo(pageId) {
+      if (!PAGE_LABELS[pageId]) return;
+      if (pageId === currentPage) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const veil = document.getElementById('page-veil');
+      const veilLabel = document.getElementById('veil-page-label');
+      veilLabel.textContent = PAGE_LABELS[pageId];
+
+      // 1. Curtain Sweep In
+      veil.classList.remove('veil-exit');
+      veil.classList.add('veil-enter');
+
+      setTimeout(() => {
+        // 2. Swap Active Page View
+        document.querySelectorAll('.page-view').forEach(section => {
+          section.classList.remove('page-active');
+        });
+        const nextSection = document.getElementById(`page-${pageId}`);
+        if (nextSection) {
+          nextSection.classList.add('page-active');
+        }
+        currentPage = pageId;
+
+        // Update Desktop & Mobile Active Nav Highlights
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          const isMatch = btn.dataset.nav === pageId;
+          btn.classList.toggle('active-nav', isMatch);
+          btn.classList.toggle('text-alabaster', isMatch);
+          btn.classList.toggle('text-alabaster/80', !isMatch);
+        });
+
+        // Reset Scroll to Top
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        // Re-trigger Scroll Reveal Observer for Incoming Page
+        initScrollReveal();
+
+        // 3. Curtain Sweep Out
+        veil.classList.remove('veil-enter');
+        veil.classList.add('veil-exit');
+
+        setTimeout(() => {
+          veil.classList.remove('veil-exit');
+        }, 460);
+      }, 360);
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+
+      drawer.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+    }
+
+    /**
+     * =========================================================================
+     * 8. INTERSECTION OBSERVER SCROLL REVEALS, COUNTERS & SCROLL PROGRESS
+     * =========================================================================
+     */
+    function initScrollReveal() {
+      const activeSection = document.querySelector('.page-view.page-active');
+      if (!activeSection) return;
+
+      const elements = activeSection.querySelectorAll('.reveal');
+      elements.forEach(el => el.classList.remove('is-visible'));
+
+      if (revealObserver) revealObserver.disconnect();
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      elements.forEach(el => revealObserver.observe(el));
+
+      // Trigger animated counters on Home
+      if (currentPage === 'home') {
+        animateCounters();
+      }
+    }
+
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 28));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = `${current}${suffix}`;
+        }, 28);
+      });
+    }
+
+    function handleScrollUI() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
+
+      // Scroll-to-top button visibility & SVG ring
+      const btn = document.getElementById('scroll-top-btn');
+      const ring = document.getElementById('scroll-progress-ring');
+      if (btn && ring) {
+        const circumference = 119.38;
+        ring.style.strokeDashoffset = circumference - progress * circumference;
+        if (scrollTop > 260) {
+          btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        } else {
+          btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. APPLICATION BOOTSTRAP ON LOAD
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        // Hydrate dynamic sections
+        renderHomeFeaturedProperties();
+        renderPropertiesGrid();
+        renderAllServices();
+        selectZone('north');
+        updateCalculator();
+
+        // Set current footer year
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Set min date on Site Visit date picker to today
+        const dateEl = document.getElementById('visit-date');
+        if (dateEl) {
+          dateEl.min = new Date().toISOString().split('T')[0];
+        }
+
+        // Scroll listeners
+        window.addEventListener('scroll', handleScrollUI, { passive: true });
+        handleScrollUI();
+
+        // Keyboard Escape closes modal
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closePropertyModal();
+        });
+
+        // Fast, elegant Brand Splash dismissal (~0.85s)
+        setTimeout(() => {
+          const splash = document.getElementById('brand-splash');
+          if (splash) splash.classList.add('splash-hidden');
+          initScrollReveal();
+        }, 850);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
